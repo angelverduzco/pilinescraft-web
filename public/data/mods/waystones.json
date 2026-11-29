@@ -1,0 +1,48 @@
+{
+  "id": "waystones",
+  "description": "Waystones añade piedras que, una vez activadas, te permiten teletransportarte entre ellas.",
+  "sample": true,
+  "sections": [
+    {
+      "type": "crafteos",
+      "items": [
+        {
+          "name": "Waystone (ejemplo)",
+          "image": "/img/mods/waystones/waystone-recipe.webp",
+          "instructions": "Receta de ejemplo: aquí se explicará cómo fabricar el objeto, con los ingredientes y la forma en la mesa de crafteo.",
+          "details": [{ "label": "Mesa", "value": "Mesa de crafteo" }]
+        },
+        {
+          "name": "Pergamino de retorno (ejemplo)",
+          "image": "/img/mods/waystones/scroll-recipe.webp",
+          "instructions": "Otra receta de ejemplo para ver cómo se alinean varias tarjetas en la cuadrícula."
+        }
+      ]
+    },
+    {
+      "type": "mobs",
+      "items": [
+        {
+          "name": "Mob de ejemplo",
+          "image": "/img/mods/waystones/mob.webp",
+          "instructions": "Descripción de ejemplo: cómo encontrarlo, cómo derrotarlo y qué precauciones tomar.",
+          "details": [
+            { "label": "Aparece en", "value": "Bioma de ejemplo" },
+            { "label": "Suelta", "value": "Objeto A, Objeto B" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "estructuras",
+      "items": [
+        {
+          "name": "Estructura de ejemplo",
+          "image": "/img/mods/waystones/structure.webp",
+          "instructions": "Descripción de ejemplo: dónde se genera, qué contiene y cómo llegar hasta ella.",
+          "details": [{ "label": "Ubicación", "value": "Cerca de aldeas (ejemplo)" }]
+        }
+      ]
+    }
+  ]
+}

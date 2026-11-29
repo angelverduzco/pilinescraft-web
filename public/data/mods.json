@@ -1,0 +1,111 @@
+{
+  "categories": [
+    { "id": "navidad", "label": "Navideños" },
+    { "id": "utilidad", "label": "Utilidad" },
+    { "id": "decoracion", "label": "Decoración" },
+    { "id": "aventura", "label": "Aventura" }
+  ],
+  "mods": [
+    {
+      "id": "tectonic",
+      "name": "Tectonic",
+      "category": "aventura",
+      "icon": "🏔️",
+      "summary": "Reescribe la generación del mundo con montañas más altas, océanos más profundos y paisajes espectaculares.",
+      "highlights": [
+        "Montañas y cordilleras enormes",
+        "Océanos y ríos más profundos",
+        "Mantiene los biomas de siempre"
+      ]
+    },
+    {
+      "id": "falling-tree",
+      "name": "FallingTree",
+      "category": "utilidad",
+      "icon": "🪓",
+      "summary": "Tala un árbol completo rompiendo un solo bloque.",
+      "highlights": [
+        "Cae el árbol entero de una vez",
+        "Respeta la durabilidad de la herramienta",
+        "Funciona con árboles grandes"
+      ]
+    },
+    {
+      "id": "snow-real-magic",
+      "name": "Snow! Real Magic!",
+      "category": "navidad",
+      "icon": "❄️",
+      "summary": "Nieve más realista que se acumula sobre plantas, escaleras y bloques.",
+      "highlights": ["Nieve en capas", "Acumulación sobre el terreno", "Clima invernal mejorado"]
+    },
+    {
+      "id": "snowy-spirit",
+      "name": "Snowy Spirit",
+      "category": "navidad",
+      "icon": "🎄",
+      "summary": "Decoración navideña para ambientar tu base con adornos, luces y regalos.",
+      "highlights": [
+        "Adornos y luces festivas",
+        "Regalos y detalles de temporada",
+        "Ideal para decorar en Navidad"
+      ]
+    },
+    {
+      "id": "infinite-trading",
+      "name": "Infinite Trading",
+      "category": "utilidad",
+      "icon": "🤝",
+      "summary": "Los intercambios con aldeanos nunca se agotan.",
+      "highlights": [
+        "Tratos sin límite de usos",
+        "Sin esperar a que se reabastezcan",
+        "Ahorra tiempo con los aldeanos"
+      ]
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items",
+      "category": "utilidad",
+      "icon": "📖",
+      "summary": "Consulta las recetas y usos de cualquier objeto sin salir del juego.",
+      "highlights": ["Buscar cualquier objeto", "Ver recetas y usos", "Marcar favoritos"]
+    },
+    {
+      "id": "immersive-paintings",
+      "name": "Immersive Paintings",
+      "category": "decoracion",
+      "icon": "🖼️",
+      "summary": "Cuadros más grandes y variados, y la posibilidad de crear los tuyos.",
+      "highlights": [
+        "Pinturas de muchos tamaños",
+        "Dibuja tus propios cuadros",
+        "Decora paredes con arte"
+      ]
+    },
+    {
+      "id": "waystones",
+      "name": "Waystones",
+      "category": "aventura",
+      "icon": "🌀",
+      "summary": "Piedras de teletransporte para viajar entre lugares descubiertos.",
+      "highlights": [
+        "Viaje rápido",
+        "Waystones repartidas por el mundo",
+        "Se activan al visitarlas"
+      ],
+      "detail": true
+    },
+    {
+      "id": "xaeros-minimap",
+      "name": "Xaero's Minimap",
+      "category": "utilidad",
+      "icon": "🗺️",
+      "summary": "Minimapa con waypoints para no perderte.",
+      "highlights": [
+        "Waypoints personalizados",
+        "Marcador del punto de muerte",
+        "Mapa de la zona en pantalla"
+      ]
+    }
+  ]
+}

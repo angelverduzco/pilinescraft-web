@@ -1,0 +1,7 @@
+{
+  "online": null,
+  "players": { "online": 0, "max": 20, "list": [] },
+  "version": "1.21.1",
+  "motd": "",
+  "updatedAt": null
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "src": "/img/gallery/aurora.jpeg",
+    "title": "Auroras sobre la aldea",
+    "description": "Una noche de auroras boreales ilumina las cabañas nevadas mientras un jugador con armadura de hierro y escudo de creeper vigila la plaza."
+  },
+  {
+    "src": "/img/gallery/santi-luis-aurora.jpeg",
+    "title": "Trineo bajo la aurora",
+    "description": "Dos aventureros posan sobre un trineo frente a la casa, con el árbol navideño encendido y la aurora boreal de fondo."
+  },
+  {
+    "src": "/img/gallery/casa-luis.jpeg",
+    "title": "La casa de Luis",
+    "description": "Una cabaña de madera decorada con un árbol de Navidad, rodeada de cerezos nevados bajo un cielo despejado."
+  },
+  {
+    "src": "/img/gallery/house.jpeg",
+    "title": "La casa de jengibre",
+    "description": "Una casita naranja con detalles blancos que parece hecha de galleta, con un banco de trineo en la puerta."
+  },
+  {
+    "src": "/img/gallery/sapored-trineo.jpeg",
+    "title": "Bajando la montaña en trineo",
+    "description": "Sapored24 se desliza por una ladera nevada con su pico de diamante, levantando copos a su paso."
+  },
+  {
+    "src": "/img/gallery/santi-luis-novios.jpeg",
+    "title": "Santi y Luis, juntos en el trineo",
+    "description": "Los dos comparten trineo junto a las vallas nevadas, con un portal morado y el árbol de Navidad detrás."
+  }
+]

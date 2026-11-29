@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+  /* Fondo nocturno y superficies */
+  --color-night-950: #060c22;
+  --color-night-900: #0a1530;
+  --color-night-800: #0e2440;
+  --color-night-700: #16233f;
+  --color-night-600: #22345a;
+  --color-night-500: #2f4672;
+
+  /* Acentos navideños */
+  --color-xmas-red: #e53935;
+  --color-xmas-red-dark: #b71c1c;
+  --color-xmas-green: #2e7d32;
+  --color-xmas-green-light: #43a047;
+  --color-xmas-gold: #f5b82e;
+  --color-xmas-gold-light: #ffd54f;
+  --color-snow: #e8eef7;
+
+  --animate-twinkle: twinkle 1.8s ease-in-out infinite;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-night-500) var(--color-night-950);
+  }
+
+  body {
+    @apply min-h-dvh font-sans text-snow antialiased;
+    background:
+      linear-gradient(180deg, #060c22 0%, #0a1530 45%, #0e2a44 100%) fixed,
+      var(--color-night-950);
+  }
+
+  ::selection {
+    @apply bg-xmas-red text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-xmas-gold;
+  }
+}
+
+/* Título pixel con degradado rojo → dorado → verde */
+@utility text-xmas-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-xmas-red) 0%,
+    #f57c2b 30%,
+    var(--color-xmas-gold) 60%,
+    var(--color-xmas-green-light) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sombra inferior "de bloque" de las tarjetas */
+@utility shadow-block {
+  box-shadow: 0 4px 0 0 rgb(0 0 0 / 0.35);
+}

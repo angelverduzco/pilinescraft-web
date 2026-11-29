@@ -1,0 +1,59 @@
+{
+  "modpackUrl": "",
+  "prismUrl": "https://prismlauncher.org/download/",
+  "steps": [
+    {
+      "emoji": "🎁",
+      "title": "Descarga la instancia",
+      "text": "Es un archivo .zip con todos los mods y configuraciones del servidor ya listos. No lo descomprimas.",
+      "action": "download"
+    },
+    {
+      "emoji": "💻",
+      "title": "Descarga Prism Launcher",
+      "text": "Es gratis. Instálalo e inicia sesión con tu cuenta de Minecraft Java.",
+      "action": "prism"
+    },
+    {
+      "emoji": "📥",
+      "title": "Arrastra la instancia a Prism",
+      "text": "Arrastra el .zip descargado a la ventana de Prism Launcher. También puedes usar «Agregar instancia» → «Importar» y elegir el archivo."
+    },
+    {
+      "emoji": "🚀",
+      "title": "Lanza la instancia",
+      "text": "Selecciónala en Prism y pulsa «Iniciar». La primera vez puede tardar un poco en cargar."
+    },
+    {
+      "emoji": "🌐",
+      "title": "Entra al servidor",
+      "text": "En el menú principal ve a «Multijugador» y pulsa «Añadir servidor». Pídele la IP a un administrador, pégala y a jugar."
+    }
+  ],
+  "rules": [
+    {
+      "title": "Respeto ante todo",
+      "text": "Nada de insultos, acoso ni discriminación. Somos una familia navideña."
+    },
+    {
+      "title": "Prohibido el grifeo",
+      "text": "No destruyas ni modifiques construcciones ajenas sin permiso."
+    },
+    {
+      "title": "No robar",
+      "text": "Los cofres de otros jugadores no se tocan."
+    },
+    {
+      "title": "Sin hacks ni x-ray",
+      "text": "Solo se permiten los mods de la instancia oficial."
+    },
+    {
+      "title": "Cuida el spawn",
+      "text": "No construyas a menos de 100 bloques del árbol central sin permiso de un admin."
+    },
+    {
+      "title": "Granjas razonables",
+      "text": "Las granjas enormes generan lag; consulta con un admin antes de construirlas."
+    }
+  ]
+}
