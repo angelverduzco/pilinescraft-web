@@ -69,6 +69,6 @@ public/
 | Cambiar la imagen de portada          | Reemplazar `public/img/hero/hero.jpeg`                                                          |
 | Actualizar estadísticas               | Reemplazar `public/data/stats.json` (formato de `world/stats` de Minecraft con `uuid` y `name`) |
 | Añadir un ranking                     | Una línea en `src/lib/leaderboards.js` (y exponer la métrica en `src/lib/stats.js`)             |
-| Traducir un mob o bloque              | `src/lib/minecraftNames.js`                                                                     |
+| Traducir un mob o bloque              | `public/data/names.json`                                                                     |
 
 Cada entrada de `gallery.json` admite `src`, `title`, `description` y, opcionalmente, `thumb`, `author` y `date` (`AAAA-MM-DD`).
