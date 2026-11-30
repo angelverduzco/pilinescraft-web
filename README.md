@@ -2,7 +2,7 @@
 
 Sitio web oficial de **PilinesCraft**, un servidor de Minecraft con temática navideña. Reúne en un solo lugar todo lo que un jugador necesita: cómo entrar, qué mods tiene el servidor, quién juega y cómo van los rankings.
 
-Sitio: <https://pilinescraft.hanzeelabs.com>
+Sitio: <https://pilines-craft.hanzeelabs.com>
 
 ## Qué hay en el sitio
 
