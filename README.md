@@ -22,9 +22,9 @@ Sitio: <https://pilinescraft.hanzeelabs.com>
 Es una aplicación de una sola página (SPA) hecha con **Vite + React 19 (JavaScript) + React Router + Tailwind CSS v4**. No tiene backend: todo el contenido sale de archivos JSON y de dos servicios públicos.
 
 - **Contenido editable sin tocar código:** los textos, mods, jugadores y galería viven en `public/data/*.json`. La web los lee al cargar, así que basta con cambiar el archivo.
-- **Estado del servidor:** se consulta la API pública [mcsrvstat.us](https://mcsrvstat.us) cada minuto. Si falla, la web muestra el último dato guardado o un JSON de respaldo y avisa que el estado puede no ser el real.
+- **Estado del servidor:** el propio servidor publica `public/data/status.json` (en línea, jugadores conectados, versión y mensaje) y el script lo actualiza cada 15 minutos y la web lo relee cada 5. Si el archivo lleva más de 30 minutos sin actualizarse o no se puede leer, la web avisa de que el estado puede no ser el real.
 - **Skins:** se piden a [crafty.gg](https://crafty.gg) y, si no responde, a [mc-heads.net](https://mc-heads.net); como último recurso se usa una imagen local.
-- **Estadísticas:** `public/data/stats.json` contiene los datos en bruto de Minecraft. La web los convierte a unidades legibles (horas, kilómetros) y calcula los rankings en el navegador.
+- **Estadísticas:** `public/data/stats.json` contiene los datos en bruto de Minecraft y el servidor lo actualiza cada 15 minutos. La web los convierte a unidades legibles (horas, kilómetros) y calcula los rankings en el navegador.
 
 ## Desarrollo
 
@@ -45,7 +45,7 @@ npm run format:check   # comprueba el formato sin modificar archivos
 ```
 src/
 ├── main.jsx, router.jsx        # arranque y rutas (cada página se carga en diferido)
-├── config.js                   # versión, servidor consultado para el estado y navegación (NAV_ITEMS)
+├── config.js                   # versión de Minecraft, intervalos del estado y navegación (NAV_ITEMS)
 ├── index.css                   # tema de Tailwind: colores, fuentes y animaciones
 ├── layouts/RootLayout.jsx      # navbar, luces, nieve y footer compartidos
 ├── components/                 # piezas reutilizables (ui/, layout/, Lightbox, PlayerAvatar)
@@ -59,16 +59,17 @@ public/
 
 ## Cómo actualizar el contenido
 
-| Quiero…                               | Edito…                                                                                          |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Cambiar versión o servidor del estado | `SERVER` en `src/config.js`                                                                     |
-| Cambiar los pasos o reglas            | `public/data/site.json` (`steps`, `rules`, `modpackUrl`, `prismUrl`)                            |
-| Añadir o editar un mod                | `public/data/mods.json`                                                                         |
-| Dar detalle a un mod                  | `"detail": true` en su entrada y un archivo `public/data/mods/<id>.json` (ver `waystones`)      |
-| Añadir fotos a la galería             | Copiar la imagen a `public/img/gallery/` y añadir una entrada en `public/data/gallery.json`     |
-| Cambiar la imagen de portada          | Reemplazar `public/img/hero/hero.jpeg`                                                          |
-| Actualizar estadísticas               | Reemplazar `public/data/stats.json` (formato de `world/stats` de Minecraft con `uuid` y `name`) |
-| Añadir un ranking                     | Una línea en `src/lib/leaderboards.js` (y exponer la métrica en `src/lib/stats.js`)             |
-| Traducir un mob o bloque              | `public/data/names.json`                                                                     |
+| Quiero…                         | Edito…                                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Cambiar la versión de Minecraft | `SERVER` en `src/config.js`                                                                     |
+| Cambiar los pasos o reglas      | `public/data/site.json` (`steps`, `rules`, `modpackUrl`, `prismUrl`)                            |
+| Añadir o editar un mod          | `public/data/mods.json`                                                                         |
+| Dar detalle a un mod            | `"detail": true` en su entrada y un archivo `public/data/mods/<id>.json` (ver `waystones`)      |
+| Añadir fotos a la galería       | Copiar la imagen a `public/img/gallery/` y añadir una entrada en `public/data/gallery.json`     |
+| Cambiar la imagen de portada    | Reemplazar `public/img/hero/hero.jpeg`                                                          |
+| Estado del servidor             | `public/data/status.json`, que escribe el servidor (formato en `CLAUDE.md`)                     |
+| Actualizar estadísticas         | Reemplazar `public/data/stats.json` (formato de `world/stats` de Minecraft con `uuid` y `name`) |
+| Añadir un ranking               | Una línea en `src/lib/leaderboards.js` (y exponer la métrica en `src/lib/stats.js`)             |
+| Traducir un mob o bloque        | `public/data/names.json`                                                                        |
 
 Cada entrada de `gallery.json` admite `src`, `title`, `description` y, opcionalmente, `thumb`, `author` y `date` (`AAAA-MM-DD`).

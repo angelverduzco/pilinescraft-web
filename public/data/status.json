@@ -1,0 +1,20 @@
+{
+  "online": true,
+  "players": {
+    "online": 2,
+    "max": 20,
+    "list": [
+      {
+        "name": "l_Invisible_l",
+        "uuid": "6207f888-fc31-4932-a249-7f8af596193c"
+      },
+      {
+        "name": "Sapored24",
+        "uuid": "efa8a329-5f5d-4367-afe4-0e314e9d83b2"
+      }
+    ]
+  },
+  "version": "1.21.1",
+  "motd": "A Minecraft Server",
+  "updatedAt": "2026-11-29T23:47:58.009Z"
+}

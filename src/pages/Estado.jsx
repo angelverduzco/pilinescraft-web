@@ -4,6 +4,7 @@ import PlayerAvatar from '../components/PlayerAvatar.jsx'
 import Card from '../components/ui/Card.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import StatusPill from '../components/ui/StatusPill.jsx'
+import { STATUS } from '../config.js'
 import { useServerStatus } from '../hooks/useServerStatus.js'
 
 const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'short', timeStyle: 'medium' })
@@ -21,7 +22,6 @@ function Stat({ label, value }) {
 export default function Estado() {
   const { status, source, updatedAt, loading } = useServerStatus()
   const live = source === 'live'
-  const known = live || source === 'cache' // datos reales (actuales o del último intento bueno)
   const players = status?.players
 
   return (
@@ -36,10 +36,11 @@ export default function Estado() {
           >
             <TriangleAlert className="mt-0.5 size-5 shrink-0" />
             <span>
-              No se pudo contactar con la API de estado.{' '}
-              {source === 'cache' && updatedAt
-                ? `Mostrando el último dato guardado (${dateFormat.format(updatedAt)}).`
-                : 'Mostrando datos de respaldo; el estado real puede ser distinto.'}
+              {source === 'stale'
+                ? `Los datos del servidor están desactualizados${
+                    updatedAt ? ` (último dato: ${dateFormat.format(updatedAt)})` : ''
+                  }. El estado real puede ser distinto.`
+                : 'No se pudo cargar el estado del servidor.'}
             </span>
           </p>
         )}
@@ -56,7 +57,7 @@ export default function Estado() {
         <div className="grid gap-4 sm:grid-cols-3">
           <Stat
             label="Jugadores"
-            value={known && players ? `${players.online}/${players.max || '?'}` : '—'}
+            value={live && players ? `${players.online}/${players.max || '?'}` : '—'}
           />
           <Stat label="Versión" value={status?.version ?? '—'} />
           <Stat label="Actualizado" value={updatedAt ? timeFormat.format(updatedAt) : '—'} />
@@ -66,7 +67,7 @@ export default function Estado() {
           <h2 className="font-pixel text-xl text-xmas-gold">
             <span aria-hidden="true">🎅</span> Conectados ahora
           </h2>
-          {players?.list.length > 0 ? (
+          {live && players?.list.length > 0 ? (
             <ul className="mt-4 flex flex-wrap gap-3">
               {players.list.map((p) => (
                 <li key={p.uuid ?? p.name}>
@@ -84,7 +85,7 @@ export default function Estado() {
             <p className="mt-3 text-sm text-snow/70">
               {loading
                 ? 'Cargando…'
-                : !known
+                : !live
                   ? 'Sin datos de jugadores por ahora.'
                   : players?.online > 0
                     ? 'El servidor no comparte la lista de jugadores conectados.'
@@ -95,7 +96,7 @@ export default function Estado() {
 
         {live && (
           <p className="text-center text-xs text-snow/50">
-            Se refresca automáticamente cada minuto.
+            {`El estado se actualiza automáticamente cada ${STATUS.publishEveryMs / 60_000} minutos.`}
           </p>
         )}
       </div>

@@ -16,7 +16,7 @@ No hay tests automatizados. Para verificar: `lint`, `format:check`, `build`, y r
 ## Arquitectura
 
 - `src/router.jsx`: `createBrowserRouter`, páginas con `lazy`. `RootLayout` aporta navbar, luces, nieve, y footer. La navegación sale de `NAV_ITEMS` en `src/config.js` (única fuente).
-- `src/config.js`: `SITE_NAME`, `NAV_ITEMS`, `SERVER` (host y versión de Minecraft) y `STATUS` (API de estado, intervalos).
+- `src/config.js`: `SITE_NAME`, `NAV_ITEMS`, `SERVER` (versión de Minecraft) y `STATUS` (cadencia del estado: `publishEveryMs` = 15 min del script, `refreshMs`, `staleAfterMs`; si cambia el script, cambiar `PUBLISH_EVERY_MS`).
 - `src/pages/`: una página por ruta (`Home`, `ComoEntrar`, `Mods`, `ModDetail`, `Jugadores`, `JugadorDetail`, `Tops`, `Estado`, `Galeria`, `Reglas`, `NotFound`, `RouteError`).
 - `src/components/`: `ui/` (Card, Button, StatusPill, SearchInput, FilterChips, ProgressBar, Loader, ErrorState, PageHeader), `layout/` (Navbar, Footer, Snow, ChristmasLights), `home/` (bloques de la Home: ChristmasCountdown, OnlineNow, StatsStrip + CountUp, TopPodium, ModsPreview, GalleryCarousel, FestiveDivider, Reveal), `ModCard` (compartida por `/mods` y la Home), `PlayerAvatar`, `Lightbox`.
 - `src/hooks/`: `useJson(url, {maxAge})` (caché en memoria, `url` nula = no pide), `useStats`, `useServerStatus`.
@@ -27,16 +27,16 @@ No hay tests automatizados. Para verificar: `lint`, `format:check`, `build`, y r
 
 - `site.json`: `steps`, `rules`, `modpackUrl` (vacío = botón de descarga desactivado), `prismUrl`.
 - `mods.json`: `{categories, mods[]}`. Un mod con `"detail": true` carga además `mods/<id>.json` (`sections` de tipo `crafteos|mobs|estructuras`, items con `image`, `details`, `instructions`). Solo `waystones` tiene detalle y es contenido de ejemplo (`sample: true`).
-- `stats.json`: lo genera/sobrescribe el servidor de Minecraft con estadísticas en bruto (`players[].uuid/name/stats.{custom,killed,mined,crafted,…}`). Unidades de Minecraft: tiempo en ticks, distancias en cm, daño en décimas. **No editarlo a mano ni reformatearlo** (está en `.prettierignore`); `availableStats` no se usa.
+- `stats.json`: lo genera/sobrescribe el servidor de Minecraft (cada 15 min) con estadísticas en bruto (`players[].uuid/name/stats.{custom,killed,mined,crafted,…}`). Unidades de Minecraft: tiempo en ticks, distancias en cm, daño en décimas. **No editarlo a mano ni reformatearlo** (está en `.prettierignore`); `availableStats` no se usa.
 - `gallery.json`: `[{src, title, description, thumb?, author?, date?}]`; imágenes en `public/img/gallery/`.
-- `status-fallback.json`: respaldo estático del estado (`online: null` = desconocido).
+- `status.json`: lo escribe el servidor (script en la EC2) cada 15 minutos. Formato: `{ "online": true, "players": { "online": 2, "max": 20, "list": [{ "name", "uuid" }] }, "version": "1.21.1", "motd": "…", "updatedAt": "<ISO 8601>" }`. `updatedAt` es obligatorio para detectar datos viejos; `online` puede ser `false` si el servidor está apagado. Como `stats.json`, **no se edita a mano ni se reformatea** (está en `.prettierignore`); el archivo del repo es solo un ejemplo para desarrollo.
 
 ## Comportamientos a tener presentes
 
-- **La IP del servidor no se muestra en ninguna parte de la interfaz** (ni se copia): vive solo en `SERVER.ip` de `src/config.js` y únicamente la usa `useServerStatus` para consultar el estado. «Cómo entrar» indica que la pida a un administrador. Ojo: sigue estando en el JS compilado y en la petición a mcsrvstat; ocultarla de verdad requeriría que el estado lo genere el servidor (p. ej. un `status.json`).
-- **Estado en vivo:** `useServerStatus` consulta `api.mcsrvstat.us/3/<host>` cada 60 s (pausa con la pestaña oculta). Orden de respaldo: dato en vivo → último dato bueno en `localStorage` → `status-fallback.json`. Los datos de respaldo no se presentan como reales (pastilla «Estado desconocido», aviso amarillo).
+- **La web no conoce la IP del servidor**: no aparece en el código, en la interfaz ni en ninguna petición. «Cómo entrar» indica que la pida a un administrador. No volver a incluirla (ni consultar APIs de terceros con ella): el estado llega por `status.json`.
+- **Estado:** `useServerStatus` lee `/data/status.json` (con `cache: 'no-cache'`) al cargar y cada 5 min (pausa con la pestaña oculta; el script sube el archivo cada 15 min). `source`: `live` (dato reciente), `stale` (`updatedAt` con más de 30 min (2 subidas perdidas), o falló la lectura y se conserva el último dato; el estado pasa a «desconocido») y `error` (no hay ningún dato). Con `stale`/`error` la pastilla muestra «Estado desconocido», `OnlineNow` se oculta y `/estado` enseña un aviso amarillo.
 - **Skins:** `PlayerAvatar` prueba `render.crafty.gg` (acepta UUID o nombre; **devuelve 403 a clientes sin User-Agent de navegador**, p. ej. `curl`), luego `mc-heads.net`, luego `/img/ui/steve.svg`.
-- **Stats frescas:** `useStats` usa `maxAge` de 60 s y `useJson` hace `fetch` con `cache: 'no-cache'`.
+- **Stats frescas:** `stats.json` y `status.json` los sube el script cada 15 min (`PUBLISH_EVERY_MS` en `src/config.js`). `useStats` reutiliza la copia en memoria 5 min (`STATS.maxAgeMs`) y `useJson` hace `fetch` con `cache: 'no-cache'`.
 - **Rankings:** quien tiene 0 en una métrica no entra. Para añadir uno: exponer la métrica en `summarize()` y sumar una entrada en `LEADERBOARDS`.
 - Los filtros de `/mods` viven en la URL (`?cat=&q=`).
 - Accesibilidad ya cubierta: enlace «Saltar al contenido», `aria-current` vía `NavLink`, `prefers-reduced-motion` en nieve y luces, `<dialog>` modal en el lightbox. Mantener un solo `h1` por página.

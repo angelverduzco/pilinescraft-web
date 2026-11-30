@@ -1,69 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
-import { SERVER, STATUS } from '../config.js'
+import { STATUS } from '../config.js'
 
-const CACHE_KEY = 'pilinescraft:status'
-
-/** Normaliza la respuesta de mcsrvstat v3 a la forma que usa la web. */
-function normalize(raw) {
-  return {
-    online: Boolean(raw.online),
-    players: {
-      online: raw.players?.online ?? 0,
-      max: raw.players?.max ?? 0,
-      list: (raw.players?.list ?? []).map((p) => ({ name: p.name, uuid: p.uuid })),
-    },
-    version: raw.version ?? null,
-    motd: (raw.motd?.clean ?? []).join(' ').trim(),
-  }
-}
-
-async function fetchLive() {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), STATUS.timeoutMs)
-  try {
-    const res = await fetch(`${STATUS.api}/${encodeURIComponent(SERVER.ip)}`, {
-      signal: controller.signal,
-    })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    return normalize(await res.json())
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-function readCache() {
-  try {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY))
-    if (cached?.status)
-      return { status: cached.status, source: 'cache', updatedAt: cached.updatedAt }
-  } catch {
-    // localStorage no disponible o JSON corrupto: se ignora
-  }
-  return null
-}
-
-function writeCache(status, updatedAt) {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ status, updatedAt }))
-  } catch {
-    // modo privado o cuota llena: no es crítico
-  }
-}
-
-async function readFallback() {
-  try {
-    const res = await fetch('/data/status-fallback.json')
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const { updatedAt, ...status } = await res.json()
-    return { status, source: 'fallback', updatedAt: updatedAt ?? null }
-  } catch {
-    return { status: null, source: 'error', updatedAt: null }
-  }
-}
+const STATUS_URL = '/data/status.json'
 
 /**
- * Estado del servidor con refresco automático (pausado si la pestaña está oculta).
- * `source`: 'live' (API) · 'cache' (último dato bueno guardado) · 'fallback' (JSON estático) · 'error'.
+ * Lee /data/status.json (lo publica el servidor) y lo normaliza. Formato esperado:
+ * { online, players: { online, max, list: [{ name, uuid }] }, version, motd, updatedAt (ISO) }
+ */
+async function fetchStatus() {
+  const res = await fetch(STATUS_URL, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const raw = await res.json()
+
+  const parsed = raw.updatedAt ? new Date(raw.updatedAt).getTime() : NaN
+  return {
+    status: {
+      online: typeof raw.online === 'boolean' ? raw.online : null,
+      players: {
+        online: raw.players?.online ?? 0,
+        max: raw.players?.max ?? 0,
+        list: (raw.players?.list ?? []).map((p) => ({ name: p.name, uuid: p.uuid })),
+      },
+      version: raw.version ?? null,
+      motd: typeof raw.motd === 'string' ? raw.motd.trim() : '',
+    },
+    updatedAt: Number.isNaN(parsed) ? null : parsed,
+  }
+}
+
+/** Un dato viejo ya no es fiable: se conserva la información pero el estado pasa a "desconocido". */
+const asStale = (status) => ({ ...status, online: null })
+
+/**
+ * Estado del servidor, con refresco automático (pausado si la pestaña está oculta).
+ * `source`: 'live' (dato reciente) · 'stale' (dato viejo, o se perdió la conexión con status.json)
+ * · 'error' (no hay ningún dato).
  */
 export function useServerStatus() {
   const [state, setState] = useState({ status: null, source: null, updatedAt: null, loading: true })
@@ -77,14 +48,19 @@ export function useServerStatus() {
       lastLoad.current = Date.now()
       let next
       try {
-        const status = await fetchLive()
-        const updatedAt = Date.now()
-        writeCache(status, updatedAt)
-        next = { status, source: 'live', updatedAt }
+        const { status, updatedAt } = await fetchStatus()
+        const stale = updatedAt !== null && Date.now() - updatedAt > STATUS.staleAfterMs
+        next = stale
+          ? { status: asStale(status), source: 'stale', updatedAt, loading: false }
+          : { status, source: 'live', updatedAt, loading: false }
       } catch {
-        next = readCache() ?? (await readFallback())
+        // Falló la lectura: se conserva el último dato como "desactualizado" si lo hay
+        next = (prev) =>
+          prev.status
+            ? { ...prev, status: asStale(prev.status), source: 'stale', loading: false }
+            : { status: null, source: 'error', updatedAt: null, loading: false }
       }
-      if (!cancelled) setState({ ...next, loading: false })
+      if (!cancelled) setState(next)
     }
 
     const schedule = () => {

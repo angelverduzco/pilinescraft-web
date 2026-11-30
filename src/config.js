@@ -12,18 +12,24 @@ export const NAV_ITEMS = [
   { to: '/reglas', label: 'Reglas' },
 ]
 
-/**
- * Datos del servidor. `ip` solo se usa para consultar el estado (useServerStatus):
- * no debe mostrarse ni copiarse en ninguna parte de la interfaz.
- */
+/** Datos públicos del servidor. */
 export const SERVER = {
-  ip: '18.188.228.65',
   version: '1.21.1',
 }
 
-/** Estado en tiempo real (api.mcsrvstat.us). */
+/** Estado del servidor: lo publica el servidor en /data/status.json (ver useServerStatus). */
+// Cada cuánto el script del servidor sube status.json y stats.json
+const PUBLISH_EVERY_MS = 15 * 60_000
+
+/** Estadísticas (/data/stats.json): cuánto tiempo se reutiliza la copia en memoria antes de volver a pedirla. */
+export const STATS = {
+  publishEveryMs: PUBLISH_EVERY_MS,
+  maxAgeMs: 5 * 60_000,
+}
+
 export const STATUS = {
-  api: 'https://api.mcsrvstat.us/3',
-  refreshMs: 60_000, // la API cachea ~1 min, no tiene sentido consultar más seguido
-  timeoutMs: 6_000,
+  publishEveryMs: PUBLISH_EVERY_MS,
+  refreshMs: 5 * 60_000, // cada cuánto la web vuelve a leer status.json
+  // Se tolera una subida perdida: con más de 2 intervalos sin actualizar, el dato es viejo
+  staleAfterMs: 2 * PUBLISH_EVERY_MS,
 }
