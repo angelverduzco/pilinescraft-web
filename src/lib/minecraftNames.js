@@ -1,8 +1,9 @@
-// Traducciones de mobs y bloques en public/data/names.json (editable sin recompilar).
-// Lo que no esté traducido se muestra con el ID limpiado (sin namespace ni guiones bajos).
-// Cómo encontrar lo que falta: `npm run names:check` (ver scripts/check-names.mjs).
+// Traducciones de mobs y bloques en public/data/names.json: { es: { mobs, blocks }, en: { … } }.
+// Editable sin recompilar. Lo que no esté traducido se muestra con el ID limpiado (sin namespace
+// ni guiones bajos), que en inglés ya es el nombre de Minecraft. Por eso `en` solo necesita los
+// IDs de mods. Para encontrar lo que falta: `npm run names:check` (scripts/check-names.mjs).
 
-let dictionary = { mobs: {}, blocks: {} }
+let dictionary = {}
 
 /** Carga names.json una sola vez. Se llama al arrancar la app; si falla, se muestran IDs limpios. */
 export async function loadNames() {
@@ -20,5 +21,5 @@ function prettify(id) {
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
-export const mobName = (id) => dictionary.mobs?.[id] ?? prettify(id)
-export const blockName = (id) => dictionary.blocks?.[id] ?? prettify(id)
+export const mobName = (id, locale) => dictionary[locale]?.mobs?.[id] ?? prettify(id)
+export const blockName = (id, locale) => dictionary[locale]?.blocks?.[id] ?? prettify(id)

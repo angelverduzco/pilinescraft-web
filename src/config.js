@@ -1,15 +1,29 @@
 export const SITE_NAME = 'PilinesCraft'
 
-/** Fuente única de la navegación: la usan Navbar (escritorio y móvil). */
+/** Rutas de la web (en inglés). Los enlaces internos salen de aquí, no se escriben a mano. */
+export const ROUTES = {
+  home: '/',
+  join: '/how-to-join',
+  mods: '/mods',
+  players: '/players',
+  leaderboard: '/leaderboard',
+  status: '/status',
+  gallery: '/gallery',
+  rules: '/rules',
+}
+export const playerPath = (name) => `${ROUTES.players}/${encodeURIComponent(name)}`
+export const modPath = (id) => `${ROUTES.mods}/${id}`
+
+/** Fuente única de la navegación: la usan Navbar (escritorio y móvil). `key` es una clave i18n. */
 export const NAV_ITEMS = [
-  { to: '/', label: 'Inicio', end: true },
-  { to: '/como-entrar', label: 'Cómo entrar' },
-  { to: '/mods', label: 'Mods' },
-  { to: '/jugadores', label: 'Jugadores' },
-  { to: '/tops', label: 'Top' },
-  { to: '/estado', label: 'Estado' },
-  { to: '/galeria', label: 'Galería' },
-  { to: '/reglas', label: 'Reglas' },
+  { to: ROUTES.home, key: 'nav.home', end: true },
+  { to: ROUTES.join, key: 'nav.howToJoin' },
+  { to: ROUTES.mods, key: 'nav.mods' },
+  { to: ROUTES.players, key: 'nav.players' },
+  { to: ROUTES.leaderboard, key: 'nav.leaderboard' },
+  { to: ROUTES.status, key: 'nav.status' },
+  { to: ROUTES.gallery, key: 'nav.gallery' },
+  { to: ROUTES.rules, key: 'nav.rules' },
 ]
 
 /** Datos públicos del servidor. */
