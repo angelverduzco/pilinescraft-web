@@ -25,7 +25,7 @@ No hay tests automatizados. Para verificar: `lint`, `format:check`, `build`, y r
 
 ## Datos (`public/data/`, se leen con `fetch` en runtime, no se importan)
 
-- `site.json`: `steps`, `rules`, `modpackUrl` (vacío = botón de descarga desactivado), `prismUrl`.
+- `site.json`: `steps`, `rules`, `modpackUrl` (`/prism/PilinesCraft.mrpack.zip`, servido desde el bucket; vacío = botón de descarga desactivado), `prismUrl`.
 - `mods.json`: `{categories, mods[]}`. Un mod con `"detail": true` carga además `mods/<id>.json` (`sections` de tipo `crafteos|mobs|estructuras`, items con `image`, `details`, `instructions`). Solo `waystones` tiene detalle y es contenido de ejemplo (`sample: true`).
 - `stats.json`: lo genera/sobrescribe el servidor de Minecraft (cada 15 min) con estadísticas en bruto (`players[].uuid/name/stats.{custom,killed,mined,crafted,…}`). Unidades de Minecraft: tiempo en ticks, distancias en cm, daño en décimas. **No editarlo a mano ni reformatearlo** (está en `.prettierignore`); `availableStats` no se usa.
 - `gallery.json`: `[{src, title, description, thumb?, author?, date?}]`; imágenes en `public/img/gallery/`.
@@ -53,7 +53,7 @@ No hay tests automatizados. Para verificar: `lint`, `format:check`, `build`, y r
 
 - Descripciones de mods generadas por IA: revisarlas; sin detalle real de crafteos/mobs/estructuras salvo el ejemplo de Waystones.
 - Reglas en `site.json` son provisionales (tomadas de la referencia de diseño).
-- URL del zip del modpack (`modpackUrl`), WebP para las fotos y autor/fecha en la galería.
+- WebP para las fotos y autor/fecha en la galería.
 
 ## Home
 

@@ -11,14 +11,14 @@ import { useJson } from '../hooks/useJson.js'
 function StepAction({ action, site }) {
   if (action === 'prism') {
     return (
-      <Button href={site.prismUrl} variant="outline" className="mt-3 text-base!">
+      <Button href={site.prismUrl} variant="outline" target="_blank" rel="noopener noreferrer" className="mt-3 text-base!">
         Ir a Prism Launcher <ExternalLink className="size-4" />
       </Button>
     )
   }
 
   if (action === 'download') {
-    // Hasta que el .zip esté en S3 (modpackUrl vacío) se muestra el botón desactivado
+    // Si modpackUrl está vacío, el botón aparece desactivado
     if (!site.modpackUrl) {
       return (
         <p className="mt-3 inline-flex items-center gap-2 rounded-md border border-night-500 px-4 py-2 font-pixel text-base text-snow/50">
