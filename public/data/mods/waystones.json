@@ -1,21 +1,35 @@
 {
   "id": "waystones",
-  "description": "Waystones añade piedras que, una vez activadas, te permiten teletransportarte entre ellas.",
+  "description": {
+    "en": "Waystones adds stones that, once activated, let you teleport between them.",
+    "es": "Waystones añade piedras que, una vez activadas, te permiten teletransportarte entre ellas."
+  },
   "sample": true,
   "sections": [
     {
-      "type": "crafteos",
+      "type": "crafting",
       "items": [
         {
-          "name": "Waystone (ejemplo)",
+          "name": { "en": "Waystone (example)", "es": "Waystone (ejemplo)" },
           "image": "/img/mods/waystones/waystone-recipe.webp",
-          "instructions": "Receta de ejemplo: aquí se explicará cómo fabricar el objeto, con los ingredientes y la forma en la mesa de crafteo.",
-          "details": [{ "label": "Mesa", "value": "Mesa de crafteo" }]
+          "instructions": {
+            "en": "Example recipe: this is where we'll explain how to craft the item, with the ingredients and the shape on the crafting table.",
+            "es": "Receta de ejemplo: aquí se explicará cómo fabricar el objeto, con los ingredientes y la forma en la mesa de crafteo."
+          },
+          "details": [
+            {
+              "label": { "en": "Station", "es": "Mesa" },
+              "value": { "en": "Crafting table", "es": "Mesa de crafteo" }
+            }
+          ]
         },
         {
-          "name": "Pergamino de retorno (ejemplo)",
+          "name": { "en": "Return scroll (example)", "es": "Pergamino de retorno (ejemplo)" },
           "image": "/img/mods/waystones/scroll-recipe.webp",
-          "instructions": "Otra receta de ejemplo para ver cómo se alinean varias tarjetas en la cuadrícula."
+          "instructions": {
+            "en": "Another example recipe to see how several cards line up in the grid.",
+            "es": "Otra receta de ejemplo para ver cómo se alinean varias tarjetas en la cuadrícula."
+          }
         }
       ]
     },
@@ -23,24 +37,41 @@
       "type": "mobs",
       "items": [
         {
-          "name": "Mob de ejemplo",
+          "name": { "en": "Example mob", "es": "Mob de ejemplo" },
           "image": "/img/mods/waystones/mob.webp",
-          "instructions": "Descripción de ejemplo: cómo encontrarlo, cómo derrotarlo y qué precauciones tomar.",
+          "instructions": {
+            "en": "Example description: how to find it, how to defeat it and what precautions to take.",
+            "es": "Descripción de ejemplo: cómo encontrarlo, cómo derrotarlo y qué precauciones tomar."
+          },
           "details": [
-            { "label": "Aparece en", "value": "Bioma de ejemplo" },
-            { "label": "Suelta", "value": "Objeto A, Objeto B" }
+            {
+              "label": { "en": "Spawns in", "es": "Aparece en" },
+              "value": { "en": "Example biome", "es": "Bioma de ejemplo" }
+            },
+            {
+              "label": { "en": "Drops", "es": "Suelta" },
+              "value": { "en": "Item A, Item B", "es": "Objeto A, Objeto B" }
+            }
           ]
         }
       ]
     },
     {
-      "type": "estructuras",
+      "type": "structures",
       "items": [
         {
-          "name": "Estructura de ejemplo",
+          "name": { "en": "Example structure", "es": "Estructura de ejemplo" },
           "image": "/img/mods/waystones/structure.webp",
-          "instructions": "Descripción de ejemplo: dónde se genera, qué contiene y cómo llegar hasta ella.",
-          "details": [{ "label": "Ubicación", "value": "Cerca de aldeas (ejemplo)" }]
+          "instructions": {
+            "en": "Example description: where it generates, what it contains and how to get there.",
+            "es": "Descripción de ejemplo: dónde se genera, qué contiene y cómo llegar hasta ella."
+          },
+          "details": [
+            {
+              "label": { "en": "Location", "es": "Ubicación" },
+              "value": { "en": "Near villages (example)", "es": "Cerca de aldeas (ejemplo)" }
+            }
+          ]
         }
       ]
     }

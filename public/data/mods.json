@@ -1,110 +1,352 @@
 {
   "categories": [
-    { "id": "navidad", "label": "Navideños" },
-    { "id": "utilidad", "label": "Utilidad" },
-    { "id": "decoracion", "label": "Decoración" },
-    { "id": "aventura", "label": "Aventura" }
+    {
+      "id": "christmas",
+      "label": {
+        "en": "Christmas",
+        "es": "Navideños"
+      }
+    },
+    {
+      "id": "utility",
+      "label": {
+        "en": "Utility",
+        "es": "Utilidad"
+      }
+    },
+    {
+      "id": "decoration",
+      "label": {
+        "en": "Decoration",
+        "es": "Decoración"
+      }
+    },
+    {
+      "id": "adventure",
+      "label": {
+        "en": "Adventure",
+        "es": "Aventura"
+      }
+    }
   ],
   "mods": [
     {
       "id": "tectonic",
       "name": "Tectonic",
-      "category": "aventura",
+      "category": "adventure",
       "icon": "🏔️",
-      "summary": "Reescribe la generación del mundo con montañas más altas, océanos más profundos y paisajes espectaculares.",
-      "highlights": [
-        "Montañas y cordilleras enormes",
-        "Océanos y ríos más profundos",
-        "Mantiene los biomas de siempre"
+      "summary": {
+        "en": "Rewrites world generation with taller mountains, deeper oceans and spectacular landscapes.",
+        "es": "Reescribe la generación del mundo con montañas más altas, océanos más profundos y paisajes espectaculares."
+      },
+      "highlights": {
+        "en": [
+          "Huge mountains and mountain ranges",
+          "Deeper oceans and rivers",
+          "Keeps the vanilla biomes"
+        ],
+        "es": [
+          "Montañas y cordilleras enormes",
+          "Océanos y ríos más profundos",
+          "Mantiene los biomas de siempre"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/tectonic"
+        }
       ]
     },
     {
       "id": "falling-tree",
       "name": "FallingTree",
-      "category": "utilidad",
+      "category": "utility",
       "icon": "🪓",
-      "summary": "Tala un árbol completo rompiendo un solo bloque.",
-      "highlights": [
-        "Cae el árbol entero de una vez",
-        "Respeta la durabilidad de la herramienta",
-        "Funciona con árboles grandes"
+      "summary": {
+        "en": "Chop down a whole tree by breaking a single block.",
+        "es": "Tala un árbol completo rompiendo un solo bloque."
+      },
+      "highlights": {
+        "en": ["The whole tree falls at once", "Respects tool durability", "Works with big trees"],
+        "es": [
+          "Cae el árbol entero de una vez",
+          "Respeta la durabilidad de la herramienta",
+          "Funciona con árboles grandes"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/fallingtree"
+        }
       ]
     },
     {
       "id": "snow-real-magic",
       "name": "Snow! Real Magic!",
-      "category": "navidad",
+      "category": "christmas",
       "icon": "❄️",
-      "summary": "Nieve más realista que se acumula sobre plantas, escaleras y bloques.",
-      "highlights": ["Nieve en capas", "Acumulación sobre el terreno", "Clima invernal mejorado"]
+      "summary": {
+        "en": "More realistic snow that piles up on plants, stairs and blocks.",
+        "es": "Nieve más realista que se acumula sobre plantas, escaleras y bloques."
+      },
+      "highlights": {
+        "en": ["Layered snow", "Piles up on the terrain", "Improved winter weather"],
+        "es": ["Nieve en capas", "Acumulación sobre el terreno", "Clima invernal mejorado"]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/snow-real-magic"
+        }
+      ]
     },
     {
       "id": "snowy-spirit",
       "name": "Snowy Spirit",
-      "category": "navidad",
+      "category": "christmas",
       "icon": "🎄",
-      "summary": "Decoración navideña para ambientar tu base con adornos, luces y regalos.",
-      "highlights": [
-        "Adornos y luces festivas",
-        "Regalos y detalles de temporada",
-        "Ideal para decorar en Navidad"
+      "summary": {
+        "en": "Christmas decorations to liven up your base with ornaments, lights and gifts.",
+        "es": "Decoración navideña para ambientar tu base con adornos, luces y regalos."
+      },
+      "highlights": {
+        "en": [
+          "Festive ornaments and lights",
+          "Gifts and seasonal details",
+          "Perfect for decorating at Christmas"
+        ],
+        "es": [
+          "Adornos y luces festivas",
+          "Regalos y detalles de temporada",
+          "Ideal para decorar en Navidad"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/waystones"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/snowy-spirit"
+        }
       ]
     },
     {
       "id": "infinite-trading",
       "name": "Infinite Trading",
-      "category": "utilidad",
+      "category": "utility",
       "icon": "🤝",
-      "summary": "Los intercambios con aldeanos nunca se agotan.",
-      "highlights": [
-        "Tratos sin límite de usos",
-        "Sin esperar a que se reabastezcan",
-        "Ahorra tiempo con los aldeanos"
+      "summary": {
+        "en": "Villager trades never run out.",
+        "es": "Los intercambios con aldeanos nunca se agotan."
+      },
+      "highlights": {
+        "en": ["Unlimited trade uses", "No waiting for restocks", "Saves time with villagers"],
+        "es": [
+          "Tratos sin límite de usos",
+          "Sin esperar a que se reabastezcan",
+          "Ahorra tiempo con los aldeanos"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/infinite-trading"
+        }
       ]
     },
     {
       "id": "jei",
       "name": "Just Enough Items",
-      "category": "utilidad",
+      "category": "utility",
       "icon": "📖",
-      "summary": "Consulta las recetas y usos de cualquier objeto sin salir del juego.",
-      "highlights": ["Buscar cualquier objeto", "Ver recetas y usos", "Marcar favoritos"]
+      "summary": {
+        "en": "Look up the recipes and uses of any item without leaving the game.",
+        "es": "Consulta las recetas y usos de cualquier objeto sin salir del juego."
+      },
+      "highlights": {
+        "en": ["Search any item", "See recipes and uses", "Bookmark favorites"],
+        "es": ["Buscar cualquier objeto", "Ver recetas y usos", "Marcar favoritos"]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/jei"
+        }
+      ]
     },
     {
       "id": "immersive-paintings",
       "name": "Immersive Paintings",
-      "category": "decoracion",
+      "category": "decoration",
       "icon": "🖼️",
-      "summary": "Cuadros más grandes y variados, y la posibilidad de crear los tuyos.",
-      "highlights": [
-        "Pinturas de muchos tamaños",
-        "Dibuja tus propios cuadros",
-        "Decora paredes con arte"
+      "summary": {
+        "en": "Bigger and more varied paintings, and the ability to create your own.",
+        "es": "Cuadros más grandes y variados, y la posibilidad de crear los tuyos."
+      },
+      "highlights": {
+        "en": ["Paintings in many sizes", "Draw your own paintings", "Decorate walls with art"],
+        "es": [
+          "Pinturas de muchos tamaños",
+          "Dibuja tus propios cuadros",
+          "Decora paredes con arte"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/immersive-paintings"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/immersive-paintings"
+        }
       ]
     },
     {
       "id": "waystones",
       "name": "Waystones",
-      "category": "aventura",
+      "category": "adventure",
       "icon": "🌀",
-      "summary": "Piedras de teletransporte para viajar entre lugares descubiertos.",
-      "highlights": [
-        "Viaje rápido",
-        "Waystones repartidas por el mundo",
-        "Se activan al visitarlas"
+      "summary": {
+        "en": "Teleport stones to travel between discovered places.",
+        "es": "Piedras de teletransporte para viajar entre lugares descubiertos."
+      },
+      "highlights": {
+        "en": ["Fast travel", "Waystones spread across the world", "Activated when you visit them"],
+        "es": ["Viaje rápido", "Waystones repartidas por el mundo", "Se activan al visitarlas"]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/waystones"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/waystones"
+        }
       ],
       "detail": true
     },
     {
       "id": "xaeros-minimap",
       "name": "Xaero's Minimap",
-      "category": "utilidad",
+      "category": "utility",
       "icon": "🗺️",
-      "summary": "Minimapa con waypoints para no perderte.",
-      "highlights": [
-        "Waypoints personalizados",
-        "Marcador del punto de muerte",
-        "Mapa de la zona en pantalla"
+      "summary": {
+        "en": "Minimap with waypoints so you never get lost.",
+        "es": "Minimapa con waypoints para no perderte."
+      },
+      "highlights": {
+        "en": ["Custom waypoints", "Death point marker", "On-screen map of the area"],
+        "es": [
+          "Waypoints personalizados",
+          "Marcador del punto de muerte",
+          "Mapa de la zona en pantalla"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/xaeros-minimap"
+        }
+      ]
+    },
+    {
+      "id": "emojiful",
+      "name": "Emojiful",
+      "category": "utility",
+      "icon": "😀",
+      "summary": {
+        "en": "Send emojis in the chat, with autocomplete and an emoji picker.",
+        "es": "Envía emojis en el chat, con autocompletado y selector de emojis."
+      },
+      "highlights": {
+        "en": ["Emojis in the chat", "Autocomplete and emoji search", "Supports animated emojis"],
+        "es": [
+          "Emojis en el chat",
+          "Autocompletado y búsqueda de emojis",
+          "Compatible con emojis animados"
+        ]
+      },
+      "links": [{ "label": "Modrinth", "url": "https://modrinth.com/mod/emojiful" }]
+    },
+    {
+      "id": "sophisticated-backpacks",
+      "name": "Sophisticated Backpacks",
+      "category": "utility",
+      "icon": "🎒",
+      "summary": {
+        "en": "Backpacks with plenty of storage that you can upgrade with extra features.",
+        "es": "Mochilas con mucho espacio que puedes mejorar con funciones extra."
+      },
+      "highlights": {
+        "en": [
+          "Lots of storage on your back",
+          "Upgrades like magnet, auto-feeding and crafting",
+          "Several tiers and dyeable colors"
+        ],
+        "es": [
+          "Mucho almacenamiento a tu espalda",
+          "Mejoras como imán, comida automática y crafteo",
+          "Varios niveles y colores teñibles"
+        ]
+      },
+      "links": [
+        { "label": "Modrinth", "url": "https://modrinth.com/mod/sophisticated-backpacks" },
+        { "label": "Blocks Items", "url": "https://blocksitems.com/mods/sophisticated-backpacks" }
+      ]
+    },
+    {
+      "id": "neat",
+      "name": "Neat",
+      "category": "utility",
+      "icon": "❤️",
+      "summary": {
+        "en": "Shows a health bar above the head of every mob.",
+        "es": "Muestra una barra de vida sobre la cabeza de cada mob."
+      },
+      "highlights": {
+        "en": [
+          "Health bar over every mob",
+          "See how much life they have left",
+          "Simple and clean look"
+        ],
+        "es": [
+          "Barra de vida sobre cada mob",
+          "Ve cuánta vida les queda",
+          "Aspecto simple y limpio"
+        ]
+      },
+      "links": [{ "label": "Modrinth", "url": "https://modrinth.com/mod/neat" }]
+    },
+    {
+      "id": "nirvana",
+      "name": "Nirvana",
+      "category": "adventure",
+      "icon": "🌿",
+      "summary": {
+        "en": "Adds hemp to the game in a way that stays close to the Minecraft style.",
+        "es": "Añade cáñamo al juego de una forma que se mantiene cercana al estilo de Minecraft."
+      },
+      "highlights": {
+        "en": [
+          "Adds hemp to the game",
+          "Fits the vanilla Minecraft feel",
+          "Blends in with the existing content"
+        ],
+        "es": [
+          "Añade cáñamo al juego",
+          "Encaja con el estilo de Minecraft",
+          "Se integra con el contenido existente"
+        ]
+      },
+      "links": [
+        { "label": "Modrinth", "url": "https://modrinth.com/mod/nirvana-mod" },
+        { "label": "Blocks Items", "url": "https://blocksitems.com/mods/nirvana" }
       ]
     }
   ]
