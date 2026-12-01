@@ -4,44 +4,41 @@ import PlayerAvatar from '../components/PlayerAvatar.jsx'
 import Card from '../components/ui/Card.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import StatusPill from '../components/ui/StatusPill.jsx'
-import { STATUS } from '../config.js'
+import UpdatedBadge from '../components/ui/UpdatedBadge.jsx'
+import { playerPath, STATUS } from '../config.js'
+import { useI18n } from '../hooks/useI18n.js'
 import { useServerStatus } from '../hooks/useServerStatus.js'
-
-const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'short', timeStyle: 'medium' })
-const timeFormat = new Intl.DateTimeFormat('es', { timeStyle: 'medium' })
 
 function Stat({ label, value }) {
   return (
     <Card>
       <p className="text-sm text-snow/70">{label}</p>
-      <p className="mt-1 font-pixel text-3xl text-snow">{value}</p>
+      <p className="mt-2 font-pixel text-xl leading-snug text-snow">{value}</p>
     </Card>
   )
 }
 
 export default function Estado() {
+  const { t } = useI18n()
   const { status, source, updatedAt, loading } = useServerStatus()
   const live = source === 'live'
   const players = status?.players
 
   return (
     <>
-      <PageHeader emoji="📡" title="Estado del servidor" />
+      <PageHeader emoji="📡" title={t('status.title')} />
 
       <div className="mx-auto max-w-3xl space-y-4 px-4 pb-20">
+        {/* Cuándo se actualizó el estado: arriba del todo para que se vea enseguida */}
+        <UpdatedBadge updatedAt={updatedAt} stale={source === 'stale'} className="-mt-2 mb-2" />
+
         {!loading && !live && (
           <p
             role="alert"
             className="flex items-start gap-3 rounded-lg border border-xmas-gold/50 bg-xmas-gold/10 p-4 text-sm text-xmas-gold-light"
           >
             <TriangleAlert className="mt-0.5 size-5 shrink-0" />
-            <span>
-              {source === 'stale'
-                ? `Los datos del servidor están desactualizados${
-                    updatedAt ? ` (último dato: ${dateFormat.format(updatedAt)})` : ''
-                  }. El estado real puede ser distinto.`
-                : 'No se pudo cargar el estado del servidor.'}
-            </span>
+            <span>{source === 'stale' ? t('status.alertStale') : t('status.alertError')}</span>
           </p>
         )}
 
@@ -54,25 +51,24 @@ export default function Estado() {
           )}
         </Card>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Stat
-            label="Jugadores"
+            label={t('status.players')}
             value={live && players ? `${players.online}/${players.max || '?'}` : '—'}
           />
-          <Stat label="Versión" value={status?.version ?? '—'} />
-          <Stat label="Actualizado" value={updatedAt ? timeFormat.format(updatedAt) : '—'} />
+          <Stat label={t('status.version')} value={status?.version ?? '—'} />
         </div>
 
         <Card>
-          <h2 className="font-pixel text-xl text-xmas-gold">
-            <span aria-hidden="true">🎅</span> Conectados ahora
+          <h2 className="font-pixel text-sm leading-relaxed text-xmas-gold">
+            <span aria-hidden="true">🎅</span> {t('status.onlineNow')}
           </h2>
           {live && players?.list.length > 0 ? (
             <ul className="mt-4 flex flex-wrap gap-3">
               {players.list.map((p) => (
                 <li key={p.uuid ?? p.name}>
                   <Link
-                    to={`/jugadores/${encodeURIComponent(p.name)}`}
+                    to={playerPath(p.name)}
                     className="flex items-center gap-2 rounded-md bg-night-800 px-3 py-2 hover:bg-night-600"
                   >
                     <PlayerAvatar name={p.name} uuid={p.uuid} size={24} />
@@ -84,19 +80,19 @@ export default function Estado() {
           ) : (
             <p className="mt-3 text-sm text-snow/70">
               {loading
-                ? 'Cargando…'
+                ? t('common.loading')
                 : !live
-                  ? 'Sin datos de jugadores por ahora.'
+                  ? t('status.noData')
                   : players?.online > 0
-                    ? 'El servidor no comparte la lista de jugadores conectados.'
-                    : 'No hay jugadores conectados en este momento.'}
+                    ? t('status.hiddenList')
+                    : t('status.nobody')}
             </p>
           )}
         </Card>
 
         {live && (
           <p className="text-center text-xs text-snow/50">
-            {`El estado se actualiza automáticamente cada ${STATUS.publishEveryMs / 60_000} minutos.`}
+            {t('status.auto', { minutes: STATUS.publishEveryMs / 60_000 })}
           </p>
         )}
       </div>

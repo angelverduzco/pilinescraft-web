@@ -5,12 +5,15 @@ import ErrorState from '../components/ui/ErrorState.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import SearchInput from '../components/ui/SearchInput.jsx'
+import Tooltip from '../components/ui/Tooltip.jsx'
+import UpdatedBadge from '../components/ui/UpdatedBadge.jsx'
+import { playerPath } from '../config.js'
+import { useI18n } from '../hooks/useI18n.js'
 import { useStats } from '../hooks/useStats.js'
-import { formatPlaytime, normalizeText } from '../lib/format.js'
-
-const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' })
+import { normalizeText } from '../lib/format.js'
 
 export default function Jugadores() {
+  const { t, tp, fmt } = useI18n()
   const { players, updatedAt, error, loading } = useStats()
   const [query, setQuery] = useState('')
 
@@ -19,54 +22,50 @@ export default function Jugadores() {
 
   return (
     <>
-      <PageHeader
-        emoji="🎅"
-        title="Jugadores"
-        subtitle="Elige un jugador para ver todas sus estadísticas."
-      />
+      <PageHeader emoji="🎅" title={t('players.title')} subtitle={t('players.subtitle')} />
 
       <div className="mx-auto max-w-5xl px-4 pb-20">
         {loading && <Loader />}
-        {error && <ErrorState>No pudimos cargar las estadísticas de los jugadores.</ErrorState>}
+        {error && <ErrorState>{t('players.error')}</ErrorState>}
 
         {!loading && !error && (
           <>
+            <UpdatedBadge updatedAt={updatedAt} className="-mt-2 mb-6" />
+
             <SearchInput
               value={query}
               onChange={setQuery}
-              placeholder="Buscar jugador…"
+              placeholder={t('players.search')}
               className="mx-auto mb-8 max-w-sm"
             />
 
             <p role="status" className="sr-only">
-              {visible.length} {visible.length === 1 ? 'jugador' : 'jugadores'}
+              {tp('players.count', visible.length)}
             </p>
 
             {visible.length === 0 ? (
-              <p className="py-12 text-center text-snow/70">No hay jugadores con ese nombre.</p>
+              <p className="py-12 text-center text-snow/70">{t('players.none')}</p>
             ) : (
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 {visible.map((p) => (
                   <li key={p.uuid} className="flex">
                     <Card
-                      to={`/jugadores/${encodeURIComponent(p.name)}`}
+                      to={playerPath(p.name)}
                       className="flex w-full flex-col items-center text-center"
                     >
                       <PlayerAvatar name={p.name} uuid={p.uuid} size={80} className="size-20" />
-                      <p className="mt-3 w-full truncate font-pixel text-base">{p.name}</p>
+                      <Tooltip content={p.name} className="mt-3 flex w-full min-w-0 justify-center">
+                        <p className="w-full truncate font-pixel text-[10px] leading-relaxed">
+                          {p.name}
+                        </p>
+                      </Tooltip>
                       <p className="mt-1 text-sm text-snow/70">
-                        <span aria-hidden="true">⏰</span> {formatPlaytime(p.playtimeTicks)}
+                        <span aria-hidden="true">⏰</span> {fmt.playtime(p.playtimeTicks)}
                       </p>
                     </Card>
                   </li>
                 ))}
               </ul>
-            )}
-
-            {updatedAt && (
-              <p className="mt-8 text-center text-xs text-snow/50">
-                Estadísticas actualizadas: {dateFormat.format(updatedAt)}
-              </p>
             )}
           </>
         )}
