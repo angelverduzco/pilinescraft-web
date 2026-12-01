@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
   --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
 
   /* Fondo nocturno y superficies */
@@ -22,6 +22,18 @@
   --color-snow: #e8eef7;
 
   --animate-twinkle: twinkle 1.8s ease-in-out infinite;
+  --animate-tip-in: tip-in 0.15s ease-out;
+
+  @keyframes tip-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   @keyframes twinkle {
     0%,
@@ -37,11 +49,15 @@
 @layer base {
   html {
     color-scheme: dark;
+    /* Reserva siempre el hueco de la barra de scroll: el contenido no se desplaza al cargar */
+    scrollbar-gutter: stable;
     scrollbar-color: var(--color-night-500) var(--color-night-950);
   }
 
   body {
     @apply min-h-dvh font-sans text-snow antialiased;
+    /* Los tooltips (invisibles) pueden asomar por el borde: se recortan sin crear scroll horizontal */
+    overflow-x: clip;
     background:
       linear-gradient(180deg, #060c22 0%, #0a1530 45%, #0e2a44 100%) fixed,
       var(--color-night-950);

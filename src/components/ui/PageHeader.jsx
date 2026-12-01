@@ -10,8 +10,10 @@ export default function PageHeader({ emoji, title, subtitle }) {
           {emoji}
         </div>
       )}
-      <h1 className="text-xmas-gradient font-pixel text-4xl font-bold md:text-6xl">{title}</h1>
-      {subtitle && <p className="mt-3 text-snow/80 md:text-lg">{subtitle}</p>}
+      <h1 className="text-xmas-gradient font-pixel text-xl leading-snug break-words sm:text-2xl md:text-4xl">
+        {title}
+      </h1>
+      {subtitle && <p className="mt-4 text-snow/80 md:text-lg">{subtitle}</p>}
     </header>
   )
 }

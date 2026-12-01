@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-
-const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'long' })
+import { useI18n } from '../hooks/useI18n.js'
 
 /**
  * Vista ampliada sobre <dialog> modal: el navegador se encarga del foco, de Escape y de dejar
@@ -9,9 +8,12 @@ const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'long' })
  * `onClose` se llama siempre que el diálogo se cierra (Escape, botón X o clic fuera).
  */
 export default function Lightbox({ images, index, onChange, onClose }) {
+  const { t, tr, fmt } = useI18n()
   const dialogRef = useRef(null)
   const image = images[index]
   const hasMany = images.length > 1
+  const title = tr(image.title)
+  const description = tr(image.description)
 
   const go = (step) => onChange((index + step + images.length) % images.length)
 
@@ -43,7 +45,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      aria-label={image.title}
+      aria-label={title}
       onClose={onClose}
       onKeyDown={onKeyDown}
       // El diálogo ocupa toda la pantalla: un clic sobre el propio <dialog> es un clic en el fondo
@@ -54,7 +56,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
         <button
           type="button"
           onClick={() => dialogRef.current.close()}
-          aria-label="Cerrar"
+          aria-label={t('gallery.close')}
           className="absolute top-4 right-4 rounded-full bg-night-950/80 p-2 hover:bg-xmas-red"
         >
           <X className="size-6" />
@@ -64,7 +66,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
           <img
             key={image.src}
             src={image.src}
-            alt={image.description ?? image.title}
+            alt={description ?? title}
             className="max-h-full max-w-full rounded-lg object-contain shadow-block"
           />
           {hasMany && (
@@ -72,7 +74,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
               <button
                 type="button"
                 onClick={() => go(-1)}
-                aria-label="Foto anterior"
+                aria-label={t('gallery.prev')}
                 className={`${navButton} left-0`}
               >
                 <ChevronLeft className="size-7" />
@@ -80,7 +82,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
               <button
                 type="button"
                 onClick={() => go(1)}
-                aria-label="Foto siguiente"
+                aria-label={t('gallery.next')}
                 className={`${navButton} right-0`}
               >
                 <ChevronRight className="size-7" />
@@ -90,10 +92,10 @@ export default function Lightbox({ images, index, onChange, onClose }) {
         </div>
 
         <div className="max-w-2xl text-center">
-          <p className="font-pixel text-xl">{image.title}</p>
-          {image.description && <p className="mt-1 text-sm text-snow/85">{image.description}</p>}
+          <p className="font-pixel text-sm leading-relaxed md:text-base">{title}</p>
+          {description && <p className="mt-1 text-sm text-snow/85">{description}</p>}
           <p className="text-sm text-snow/70">
-            {[image.author, image.date && dateFormat.format(new Date(`${image.date}T12:00:00`))]
+            {[image.author, image.date && fmt.longDate(new Date(`${image.date}T12:00:00`))]
               .filter(Boolean)
               .join(' · ')}
             {hasMany && (

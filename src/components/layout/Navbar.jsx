@@ -1,8 +1,9 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { NAV_ITEMS, SITE_NAME } from '../../config.js'
-import ChristmasLights from './ChristmasLights.jsx'
+import { NAV_ITEMS, ROUTES, SITE_NAME } from '../../config.js'
+import { useI18n } from '../../hooks/useI18n.js'
+import LanguageSwitcher from './LanguageSwitcher.jsx'
 
 const linkClass = ({ isActive }) =>
   `rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${
@@ -12,6 +13,7 @@ const linkClass = ({ isActive }) =>
   }`
 
 export default function Navbar() {
+  const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const [prevPath, setPrevPath] = useState(pathname)
@@ -31,54 +33,63 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 bg-night-950/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-night-600/70 bg-night-950/90 backdrop-blur">
+      {/* Sin ancho máximo: el nombre queda pegado a la izquierda y los enlaces a la derecha */}
       <nav
-        aria-label="Principal"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4"
+        aria-label={t('nav.label')}
+        className="flex h-14 items-center justify-between gap-3 px-4 md:px-6"
       >
-        <Link to="/" className="flex items-center gap-2" aria-label={`${SITE_NAME}, inicio`}>
+        <Link
+          to={ROUTES.home}
+          className="flex shrink-0 items-center gap-2"
+          aria-label={t('nav.homeAria', { name: SITE_NAME })}
+        >
           <img src="/favicon.svg" alt="" className="size-6 [image-rendering:pixelated]" />
-          <span className="text-xmas-gradient font-pixel text-xl font-bold">{SITE_NAME}</span>
+          <span className="text-xmas-gradient font-pixel text-sm leading-none md:text-base">
+            {SITE_NAME}
+          </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.to}>
-              <NavLink to={item.to} end={item.end} className={linkClass}>
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-2">
+          <ul className="hidden items-center gap-1 lg:flex">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to} end={item.end} className={linkClass}>
+                  {t(item.key)}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
 
-        <button
-          type="button"
-          className="rounded-md p-2 text-snow hover:bg-white/5 lg:hidden"
-          aria-expanded={open}
-          aria-controls="menu-movil"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
+          <LanguageSwitcher className="lg:ml-2" />
+
+          <button
+            type="button"
+            className="rounded-md p-2 text-snow hover:bg-white/5 lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+          </button>
+        </div>
       </nav>
 
       {open && (
         <ul
-          id="menu-movil"
+          id="mobile-menu"
           className="flex flex-col gap-1 border-t border-night-600/70 px-4 py-3 lg:hidden"
         >
           {NAV_ITEMS.map((item) => (
             <li key={item.to}>
               <NavLink to={item.to} end={item.end} className={(s) => `block ${linkClass(s)}`}>
-                {item.label}
+                {t(item.key)}
               </NavLink>
             </li>
           ))}
         </ul>
       )}
-
-      <ChristmasLights />
     </header>
   )
 }

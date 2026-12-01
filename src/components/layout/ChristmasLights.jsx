@@ -2,13 +2,14 @@ const COLORS = ['#e53935', '#f5b82e', '#43a047', '#e8eef7']
 
 /**
  * Guirnalda de luces. En móvil se ocultan las impares para no saturar.
- * `bordered`: con línea inferior (navbar); sin ella sirve de separador entre secciones.
+ * `bordered`: con línea inferior; sin ella sirve de separador entre secciones.
+ * Las luces se colocan con `absolute`, así que `className` debe incluir `relative` o `absolute`.
  */
 export default function ChristmasLights({ count = 40, bordered = true, className = '' }) {
   return (
     <div
       aria-hidden="true"
-      className={`relative h-4 ${bordered ? 'border-b border-night-600/70' : ''} ${className}`}
+      className={`h-4 ${bordered ? 'border-b border-night-600/70' : ''} ${className}`}
     >
       <ul className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-2">
         {Array.from({ length: count }, (_, i) => {

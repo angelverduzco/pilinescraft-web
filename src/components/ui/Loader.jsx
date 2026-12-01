@@ -1,5 +1,8 @@
+import { useI18n } from '../../hooks/useI18n.js'
+
 /** Indicador de carga con tres cuadros pixel que parpadean. */
-export default function Loader({ label = 'Cargando…' }) {
+export default function Loader({ label }) {
+  const { t } = useI18n()
   return (
     <div role="status" className="flex flex-col items-center gap-3 py-12 text-snow/70">
       <div aria-hidden="true" className="flex gap-1.5">
@@ -11,7 +14,7 @@ export default function Loader({ label = 'Cargando…' }) {
           />
         ))}
       </div>
-      <p className="font-pixel text-sm">{label}</p>
+      <p className="font-pixel text-[10px] leading-relaxed">{label ?? t('common.loading')}</p>
     </div>
   )
 }

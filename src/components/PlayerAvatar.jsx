@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useI18n } from '../hooks/useI18n.js'
 import { skinUrls } from '../lib/skins.js'
 
 function SkinImage({ who, name, type, size, className }) {
+  const { t } = useI18n()
   const urls = skinUrls(who, type)
   const [index, setIndex] = useState(0)
   const isLast = index >= urls.length - 1
@@ -9,7 +11,7 @@ function SkinImage({ who, name, type, size, className }) {
   return (
     <img
       src={urls[index]}
-      alt={`Skin de ${name}`}
+      alt={t('skin.alt', { name })}
       width={size}
       height={size}
       loading="lazy"

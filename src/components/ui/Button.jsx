@@ -8,7 +8,7 @@ const VARIANTS = {
 
 /** Botón-enlace. `to` para rutas internas, `href` para externas. */
 export default function Button({ to, href, variant = 'red', className = '', children, ...rest }) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 font-pixel text-lg shadow-block transition-colors ${VARIANTS[variant]} ${className}`
+  const cls = `inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-pixel text-xs leading-relaxed shadow-block transition-colors ${VARIANTS[variant]} ${className}`
   if (to) {
     return (
       <Link to={to} className={cls} {...rest}>
