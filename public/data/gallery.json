@@ -1,32 +1,112 @@
 [
   {
     "src": "/img/gallery/aurora.jpeg",
-    "title": "Auroras sobre la aldea",
-    "description": "Una noche de auroras boreales ilumina las cabañas nevadas mientras un jugador con armadura de hierro y escudo de creeper vigila la plaza."
+    "title": {
+      "en": "Auroras over the village",
+      "es": "Auroras sobre la aldea"
+    },
+    "description": {
+      "en": "A night of northern lights shines over the snowy cabins while a player in iron armor with a creeper shield watches over the square.",
+      "es": "Una noche de auroras boreales ilumina las cabañas nevadas mientras un jugador con armadura de hierro y escudo de creeper vigila la plaza."
+    }
   },
   {
     "src": "/img/gallery/santi-luis-aurora.jpeg",
-    "title": "Trineo bajo la aurora",
-    "description": "Dos aventureros posan sobre un trineo frente a la casa, con el árbol navideño encendido y la aurora boreal de fondo."
+    "title": {
+      "en": "Sleigh under the aurora",
+      "es": "Trineo bajo la aurora"
+    },
+    "description": {
+      "en": "Two adventurers pose on a sleigh in front of the house, with the lit Christmas tree and the northern lights behind them.",
+      "es": "Dos aventureros posan sobre un trineo frente a la casa, con el árbol navideño encendido y la aurora boreal de fondo."
+    }
   },
   {
     "src": "/img/gallery/casa-luis.jpeg",
-    "title": "La casa de Luis",
-    "description": "Una cabaña de madera decorada con un árbol de Navidad, rodeada de cerezos nevados bajo un cielo despejado."
+    "title": {
+      "en": "Luis's house",
+      "es": "La casa de Luis"
+    },
+    "description": {
+      "en": "A wooden cabin decorated with a Christmas tree, surrounded by snowy cherry trees under a clear sky.",
+      "es": "Una cabaña de madera decorada con un árbol de Navidad, rodeada de cerezos nevados bajo un cielo despejado."
+    }
   },
   {
     "src": "/img/gallery/house.jpeg",
-    "title": "La casa de jengibre",
-    "description": "Una casita naranja con detalles blancos que parece hecha de galleta, con un banco de trineo en la puerta."
+    "title": {
+      "en": "The gingerbread house",
+      "es": "La casa de jengibre"
+    },
+    "description": {
+      "en": "A little orange house with white details that looks made of cookie, with a sleigh bench at the door.",
+      "es": "Una casita naranja con detalles blancos que parece hecha de galleta, con un banco de trineo en la puerta."
+    }
   },
   {
     "src": "/img/gallery/sapored-trineo.jpeg",
-    "title": "Bajando la montaña en trineo",
-    "description": "Sapored24 se desliza por una ladera nevada con su pico de diamante, levantando copos a su paso."
+    "title": {
+      "en": "Sleighing down the mountain",
+      "es": "Bajando la montaña en trineo"
+    },
+    "description": {
+      "en": "Sapored24 glides down a snowy slope with their diamond pickaxe, kicking up flakes along the way.",
+      "es": "Sapored24 se desliza por una ladera nevada con su pico de diamante, levantando copos a su paso."
+    }
   },
   {
     "src": "/img/gallery/santi-luis-novios.jpeg",
-    "title": "Santi y Luis, juntos en el trineo",
-    "description": "Los dos comparten trineo junto a las vallas nevadas, con un portal morado y el árbol de Navidad detrás."
+    "title": {
+      "en": "Santi and Luis, together on the sleigh",
+      "es": "Santi y Luis, juntos en el trineo"
+    },
+    "description": {
+      "en": "The two share a sleigh next to the snowy fences, with a purple portal and the Christmas tree behind them.",
+      "es": "Los dos comparten trineo junto a las vallas nevadas, con un portal morado y el árbol de Navidad detrás."
+    }
+  },
+  {
+    "src": "/img/gallery/caba%C3%B1a-god.png",
+    "title": {
+      "en": "Winter sun over the cabin",
+      "es": "Sol de invierno sobre la cabaña"
+    },
+    "description": {
+      "en": "A two-story cabin with a stone-brick base and a dark wood upper floor, covered in snow, while the low winter sun shines behind the spruces.",
+      "es": "Una cabaña de dos pisos con base de ladrillos de piedra y planta alta de madera oscura, cubierta de nieve, mientras el sol bajo del invierno brilla detrás de los abetos."
+    }
+  },
+  {
+    "src": "/img/gallery/casas-jodidas.png",
+    "title": {
+      "en": "The village from above",
+      "es": "La aldea desde las alturas"
+    },
+    "description": {
+      "en": "A night view of the snowy village from above: lit houses, a cherry grove, a purple portal and the northern lights over the horizon.",
+      "es": "Una vista nocturna de la aldea nevada desde las alturas: casas iluminadas, un cerezal, un portal morado y la aurora boreal sobre el horizonte."
+    }
+  },
+  {
+    "src": "/img/gallery/noche-auroras.png",
+    "title": {
+      "en": "Aurora night on the hill",
+      "es": "Noche de auroras en la colina"
+    },
+    "description": {
+      "en": "Northern lights paint the sky above a village built on a snowy hill, where lit lanterns and a group of villagers keep watch.",
+      "es": "La aurora boreal pinta el cielo sobre una aldea construida en una colina nevada, donde unas linternas encendidas y un grupo de aldeanos hacen guardia."
+    }
+  },
+  {
+    "src": "/img/gallery/paisaje-nevado.png",
+    "title": {
+      "en": "The house on the snowy mountain",
+      "es": "La casa en la montaña nevada"
+    },
+    "description": {
+      "en": "A little house with a glass greenhouse sits at the top of a snow-covered mountain, with cherry trees behind it under a bright blue sky.",
+      "es": "Una casita con un invernadero de cristal se alza en lo alto de una montaña cubierta de nieve, con cerezos detrás bajo un cielo azul brillante."
+    }
   }
 ]

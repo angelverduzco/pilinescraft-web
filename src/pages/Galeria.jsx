@@ -3,26 +3,24 @@ import Lightbox from '../components/Lightbox.jsx'
 import ErrorState from '../components/ui/ErrorState.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
+import { useI18n } from '../hooks/useI18n.js'
 import { useJson } from '../hooks/useJson.js'
 
 export default function Galeria() {
+  const { t, tr } = useI18n()
   const { data: images, error, loading } = useJson('/data/gallery.json')
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
     <>
-      <PageHeader
-        emoji="📷"
-        title="Galería"
-        subtitle="Momentos y construcciones de la comunidad."
-      />
+      <PageHeader emoji="📷" title={t('gallery.title')} subtitle={t('gallery.subtitle')} />
 
       <div className="mx-auto max-w-5xl px-4 pb-20">
         {loading && <Loader />}
-        {error && <ErrorState>No pudimos cargar la galería.</ErrorState>}
+        {error && <ErrorState>{t('gallery.error')}</ErrorState>}
 
         {images?.length === 0 && (
-          <p className="py-12 text-center text-snow/70">Aún no hay capturas. ¡Vuelve pronto!</p>
+          <p className="py-12 text-center text-snow/70">{t('gallery.empty')}</p>
         )}
 
         {images?.length > 0 && (
@@ -32,7 +30,7 @@ export default function Galeria() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(i)}
-                  aria-label={`Ampliar: ${img.title}`}
+                  aria-label={t('gallery.enlarge', { title: tr(img.title) })}
                   className="group block w-full overflow-hidden rounded-lg border border-night-600 bg-night-700 text-left shadow-block transition hover:-translate-y-0.5 hover:border-xmas-gold/70"
                 >
                   <img
@@ -41,8 +39,8 @@ export default function Galeria() {
                     loading="lazy"
                     className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <span className="block border-t border-night-600 px-4 py-3 font-pixel text-base">
-                    {img.title}
+                  <span className="block border-t border-night-600 px-4 py-3 font-pixel text-xs leading-relaxed">
+                    {tr(img.title)}
                   </span>
                 </button>
               </li>

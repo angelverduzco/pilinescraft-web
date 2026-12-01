@@ -3,57 +3,98 @@
   "prismUrl": "https://prismlauncher.org/download/",
   "steps": [
     {
+      "emoji": "📝",
+      "title": { "en": "Ask for the whitelist and the IP", "es": "Pide la whitelist y la IP" },
+      "text": {
+        "en": "Message a server admin with your exact Minecraft username so they add you to the whitelist, and ask them for the server IP.",
+        "es": "Escríbele a un administrador del servidor con tu nombre exacto de Minecraft para que te agregue a la whitelist, y pídele la IP del servidor."
+      }
+    },
+    {
       "emoji": "🎁",
-      "title": "Descarga la instancia",
-      "text": "Es un archivo .zip con todos los mods y configuraciones del servidor ya listos. No lo descomprimas.",
+      "title": { "en": "Download the instance", "es": "Descarga la instancia" },
+      "text": {
+        "en": "It's a .zip file with all the server's mods and settings ready to go. Don't unzip it.",
+        "es": "Es un archivo .zip con todos los mods y configuraciones del servidor ya listos. No lo descomprimas."
+      },
       "action": "download"
     },
     {
       "emoji": "💻",
-      "title": "Descarga Prism Launcher",
-      "text": "Es gratis. Instálalo e inicia sesión con tu cuenta de Minecraft Java.",
+      "title": { "en": "Download Prism Launcher", "es": "Descarga Prism Launcher" },
+      "text": {
+        "en": "It's free. Install it and sign in with your Minecraft Java account.",
+        "es": "Es gratis. Instálalo e inicia sesión con tu cuenta de Minecraft Java."
+      },
       "action": "prism"
     },
     {
       "emoji": "📥",
-      "title": "Arrastra la instancia a Prism",
-      "text": "Arrastra el .zip descargado a la ventana de Prism Launcher. También puedes usar «Agregar instancia» → «Importar» y elegir el archivo."
+      "title": { "en": "Drag the instance into Prism", "es": "Arrastra la instancia a Prism" },
+      "text": {
+        "en": "Drag the downloaded .zip into the Prism Launcher window. You can also use “Add instance” → “Import” and pick the file.",
+        "es": "Arrastra el .zip descargado a la ventana de Prism Launcher. También puedes usar «Agregar instancia» → «Importar» y elegir el archivo."
+      }
     },
     {
       "emoji": "🚀",
-      "title": "Lanza la instancia",
-      "text": "Selecciónala en Prism y pulsa «Iniciar». La primera vez puede tardar un poco en cargar."
+      "title": { "en": "Launch the instance", "es": "Lanza la instancia" },
+      "text": {
+        "en": "Select it in Prism and press “Launch”. The first time it may take a while to load.",
+        "es": "Selecciónala en Prism y pulsa «Iniciar». La primera vez puede tardar un poco en cargar."
+      }
     },
     {
       "emoji": "🌐",
-      "title": "Entra al servidor",
-      "text": "En el menú principal ve a «Multijugador» y pulsa «Añadir servidor». Pídele la IP a un administrador, pégala y a jugar."
+      "title": { "en": "Join the server", "es": "Entra al servidor" },
+      "text": {
+        "en": "In the main menu go to “Multiplayer” and press “Add server”. Paste the IP the admin gave you and start playing.",
+        "es": "En el menú principal ve a «Multijugador» y pulsa «Añadir servidor». Pega la IP que te dio el administrador y a jugar."
+      }
     }
   ],
   "rules": [
     {
-      "title": "Respeto ante todo",
-      "text": "Nada de insultos, acoso ni discriminación. Somos una familia navideña."
+      "title": { "en": "Respect above all", "es": "Respeto ante todo" },
+      "text": {
+        "en": "No insults, harassment or discrimination. We're a Christmas family.",
+        "es": "Nada de insultos, acoso ni discriminación. Somos una familia navideña."
+      }
     },
     {
-      "title": "Prohibido el grifeo",
-      "text": "No destruyas ni modifiques construcciones ajenas sin permiso."
+      "title": { "en": "No griefing", "es": "Prohibido el grifeo" },
+      "text": {
+        "en": "Don't destroy or modify other players' builds without permission.",
+        "es": "No destruyas ni modifiques construcciones ajenas sin permiso."
+      }
     },
     {
-      "title": "No robar",
-      "text": "Los cofres de otros jugadores no se tocan."
+      "title": { "en": "No stealing", "es": "No robar" },
+      "text": {
+        "en": "Other players' chests are off limits.",
+        "es": "Los cofres de otros jugadores no se tocan."
+      }
     },
     {
-      "title": "Sin hacks ni x-ray",
-      "text": "Solo se permiten los mods de la instancia oficial."
+      "title": { "en": "No hacks or x-ray", "es": "Sin hacks ni x-ray" },
+      "text": {
+        "en": "Only the mods from the official instance are allowed.",
+        "es": "Solo se permiten los mods de la instancia oficial."
+      }
     },
     {
-      "title": "Cuida el spawn",
-      "text": "No construyas a menos de 100 bloques del árbol central sin permiso de un admin."
+      "title": { "en": "Take care of the spawn", "es": "Cuida el spawn" },
+      "text": {
+        "en": "Don't build within 100 blocks of the central tree without an admin's permission.",
+        "es": "No construyas a menos de 100 bloques del árbol central sin permiso de un admin."
+      }
     },
     {
-      "title": "Granjas razonables",
-      "text": "Las granjas enormes generan lag; consulta con un admin antes de construirlas."
+      "title": { "en": "Reasonable farms", "es": "Granjas razonables" },
+      "text": {
+        "en": "Huge farms cause lag; check with an admin before building them.",
+        "es": "Las granjas enormes generan lag; consulta con un admin antes de construirlas."
+      }
     }
   ]
 }
