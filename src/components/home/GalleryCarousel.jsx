@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { ROUTES } from '../../config.js'
+import { useI18n } from '../../hooks/useI18n.js'
 import { useJson } from '../../hooks/useJson.js'
 import { prefersReducedMotion } from '../../lib/motion.js'
 import Lightbox from '../Lightbox.jsx'
@@ -13,6 +15,7 @@ const arrowClass =
 
 /** Carrusel con las capturas de la galería: automático, con flechas, puntos, deslizar y lightbox. */
 export default function GalleryCarousel() {
+  const { t, tr } = useI18n()
   const { data: images, error, loading } = useJson('/data/gallery.json')
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
@@ -60,16 +63,19 @@ export default function GalleryCarousel() {
   }
 
   return (
-    <section aria-labelledby="galeria-home" className="mx-auto max-w-5xl px-4 py-16">
-      <h2 id="galeria-home" className="text-center font-pixel text-3xl text-xmas-gold md:text-4xl">
-        <span aria-hidden="true">📷</span> Momentos del servidor
+    <section aria-labelledby="gallery-home" className="mx-auto max-w-5xl px-4 py-16">
+      <h2
+        id="gallery-home"
+        className="text-center font-pixel text-lg leading-relaxed text-xmas-gold md:text-2xl"
+      >
+        <span aria-hidden="true">📷</span> {t('gallery.homeTitle')}
       </h2>
-      <p className="mt-2 text-center text-snow/80">Capturas y construcciones de la comunidad.</p>
+      <p className="mt-3 text-center text-snow/80">{t('gallery.subtitle')}</p>
 
       <div
         role="group"
-        aria-roledescription="carrusel"
-        aria-label="Capturas del servidor"
+        aria-roledescription={t('gallery.carouselRole')}
+        aria-label={t('gallery.carouselLabel')}
         className="mt-8"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -87,8 +93,8 @@ export default function GalleryCarousel() {
             <div
               key={img.src}
               role="group"
-              aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${count}`}
+              aria-roledescription={t('gallery.slideRole')}
+              aria-label={t('gallery.slideOf', { n: i + 1, total: count })}
               inert={i !== index}
               className={`absolute inset-0 transition-opacity duration-700 ${
                 i === index ? 'opacity-100' : 'opacity-0'
@@ -97,7 +103,7 @@ export default function GalleryCarousel() {
               <button
                 type="button"
                 onClick={() => open(i)}
-                aria-label={`Ampliar: ${img.title}`}
+                aria-label={t('gallery.enlarge', { title: tr(img.title) })}
                 className="block size-full"
               >
                 <img
@@ -108,10 +114,12 @@ export default function GalleryCarousel() {
                   className="size-full object-cover"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-950/90 via-night-950/60 to-transparent p-4 pt-14 text-left">
-                  <span className="block font-pixel text-lg md:text-xl">{img.title}</span>
+                  <span className="block font-pixel text-xs leading-relaxed md:text-sm">
+                    {tr(img.title)}
+                  </span>
                   {img.description && (
                     <span className="mt-1 line-clamp-2 hidden text-sm text-snow/85 sm:block">
-                      {img.description}
+                      {tr(img.description)}
                     </span>
                   )}
                 </span>
@@ -124,7 +132,7 @@ export default function GalleryCarousel() {
               <button
                 type="button"
                 onClick={() => go(-1)}
-                aria-label="Foto anterior"
+                aria-label={t('gallery.prev')}
                 className={`${arrowClass} left-3`}
               >
                 <ChevronLeft className="size-6" />
@@ -132,7 +140,7 @@ export default function GalleryCarousel() {
               <button
                 type="button"
                 onClick={() => go(1)}
-                aria-label="Foto siguiente"
+                aria-label={t('gallery.next')}
                 className={`${arrowClass} right-3`}
               >
                 <ChevronRight className="size-6" />
@@ -146,7 +154,7 @@ export default function GalleryCarousel() {
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? 'Pausar el carrusel' : 'Reproducir el carrusel'}
+              aria-label={playing ? t('gallery.pause') : t('gallery.play')}
               className="rounded-full p-1.5 text-snow/80 hover:bg-white/10 hover:text-white"
             >
               {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
@@ -157,7 +165,7 @@ export default function GalleryCarousel() {
                   <button
                     type="button"
                     onClick={() => setIndex(i)}
-                    aria-label={`Ir a la foto ${i + 1}`}
+                    aria-label={t('gallery.goTo', { n: i + 1 })}
                     aria-current={i === index}
                     className="group p-1.5"
                   >
@@ -175,8 +183,8 @@ export default function GalleryCarousel() {
       </div>
 
       <div className="mt-6 text-center">
-        <Button to="/galeria" variant="outline">
-          Ver galería completa
+        <Button to={ROUTES.gallery} variant="outline">
+          {t('gallery.seeFull')}
         </Button>
       </div>
 

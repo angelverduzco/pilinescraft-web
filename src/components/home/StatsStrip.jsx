@@ -1,7 +1,10 @@
+import { useI18n } from '../../hooks/useI18n.js'
+import Tooltip from '../ui/Tooltip.jsx'
 import CountUp from './CountUp.jsx'
 
 /** Cifras globales del servidor. `status` es opcional: sin datos reales, "en línea" muestra «—». */
 export default function StatsStrip({ status, players }) {
+  const { t } = useI18n()
   if (players.length === 0) return null
 
   const total = (key) => players.reduce((sum, p) => sum + p[key], 0)
@@ -10,41 +13,55 @@ export default function StatsStrip({ status, players }) {
   const items = [
     {
       emoji: '🟢',
-      label: 'Jugadores en línea',
+      label: t('stats.onlinePlayers'),
+      tip: t('stats.onlinePlayersTip'),
       value: online?.online ?? null,
       suffix: online?.max ? ` / ${online.max}` : '',
     },
-    { emoji: '🎅', label: 'Miembros', value: players.length },
-    { emoji: '⏰', label: 'Horas jugadas', value: Math.round(total('playtimeTicks') / 72_000) },
-    { emoji: '⛏️', label: 'Bloques minados', value: total('blocksMined') },
-    { emoji: '⚔️', label: 'Mobs derrotados', value: total('mobKills') },
+    { emoji: '🎅', label: t('stats.members'), tip: t('stats.membersTip'), value: players.length },
+    {
+      emoji: '⏰',
+      label: t('stats.hours'),
+      tip: t('stats.hoursTip'),
+      value: Math.round(total('playtimeTicks') / 72_000),
+    },
+    {
+      emoji: '⛏️',
+      label: t('stats.blocks'),
+      tip: t('stats.blocksTip'),
+      value: total('blocksMined'),
+    },
+    { emoji: '⚔️', label: t('stats.mobs'), tip: t('stats.mobsTip'), value: total('mobKills') },
   ]
 
   return (
-    <section aria-labelledby="cifras" className="mx-auto max-w-6xl px-4 py-12">
-      <h2 id="cifras" className="sr-only">
-        El servidor en cifras
+    <section aria-labelledby="stats-heading" className="mx-auto max-w-6xl px-4 py-12">
+      <h2 id="stats-heading" className="sr-only">
+        {t('stats.heading')}
       </h2>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {items.map((item) => (
-          <div
+          <Tooltip
             key={item.label}
-            className="flex flex-col items-center rounded-lg border border-night-600 bg-night-700 p-4 text-center shadow-block last:col-span-2 sm:last:col-span-1"
+            content={item.tip}
+            className="flex last:col-span-2 sm:last:col-span-1"
           >
-            <dt className="order-2 mt-1 text-sm text-snow/75">
-              <span aria-hidden="true">{item.emoji}</span> {item.label}
-            </dt>
-            <dd className="order-1 font-pixel text-3xl text-xmas-gold tabular-nums md:text-4xl">
-              {item.value === null ? (
-                '—'
-              ) : (
-                <>
-                  <CountUp value={item.value} />
-                  {item.suffix}
-                </>
-              )}
-            </dd>
-          </div>
+            <div className="flex w-full flex-col items-center rounded-lg border border-night-600 bg-night-700 p-4 text-center shadow-block">
+              <dt className="order-2 mt-2 text-sm text-snow/75">
+                <span aria-hidden="true">{item.emoji}</span> {item.label}
+              </dt>
+              <dd className="order-1 font-pixel text-xl leading-snug text-xmas-gold tabular-nums">
+                {item.value === null ? (
+                  '—'
+                ) : (
+                  <>
+                    <CountUp value={item.value} />
+                    {item.suffix}
+                  </>
+                )}
+              </dd>
+            </div>
+          </Tooltip>
         ))}
       </dl>
     </section>

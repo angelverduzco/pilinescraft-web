@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatNumber } from '../../lib/format.js'
+import { useI18n } from '../../hooks/useI18n.js'
 import { prefersReducedMotion } from '../../lib/motion.js'
 
 /** Número que sube de 0 al valor cuando entra en pantalla. Con movimiento reducido, sin animar. */
 export default function CountUp({ value, duration = 1200 }) {
+  const { fmt } = useI18n()
   const ref = useRef(null)
   const from = useRef(0)
   const [visible, setVisible] = useState(false)
@@ -42,5 +43,5 @@ export default function CountUp({ value, duration = 1200 }) {
     return () => cancelAnimationFrame(frame)
   }, [value, visible, duration, reduced])
 
-  return <span ref={ref}>{formatNumber(reduced ? value : display)}</span>
+  return <span ref={ref}>{fmt.number(reduced ? value : display)}</span>
 }
