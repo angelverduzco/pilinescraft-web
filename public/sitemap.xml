@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pilinescraft.hanzeelabs.com/</loc></url>
-  <url><loc>https://pilinescraft.hanzeelabs.com/como-entrar</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/how-to-join</loc></url>
   <url><loc>https://pilinescraft.hanzeelabs.com/mods</loc></url>
-  <url><loc>https://pilinescraft.hanzeelabs.com/jugadores</loc></url>
-  <url><loc>https://pilinescraft.hanzeelabs.com/tops</loc></url>
-  <url><loc>https://pilinescraft.hanzeelabs.com/estado</loc></url>
-  <url><loc>https://pilinescraft.hanzeelabs.com/galeria</loc></url>
-  <url><loc>https://pilinescraft.hanzeelabs.com/reglas</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/players</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/leaderboard</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/status</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/gallery</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/rules</loc></url>
   <url><loc>https://pilinescraft.hanzeelabs.com/mods/tectonic</loc></url>
   <url><loc>https://pilinescraft.hanzeelabs.com/mods/falling-tree</loc></url>
   <url><loc>https://pilinescraft.hanzeelabs.com/mods/snow-real-magic</loc></url>
@@ -17,4 +17,8 @@
   <url><loc>https://pilinescraft.hanzeelabs.com/mods/immersive-paintings</loc></url>
   <url><loc>https://pilinescraft.hanzeelabs.com/mods/waystones</loc></url>
   <url><loc>https://pilinescraft.hanzeelabs.com/mods/xaeros-minimap</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/mods/emojiful</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/mods/sophisticated-backpacks</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/mods/neat</loc></url>
+  <url><loc>https://pilinescraft.hanzeelabs.com/mods/nirvana</loc></url>
 </urlset>
