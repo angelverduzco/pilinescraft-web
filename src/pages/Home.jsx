@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react'
 import ChristmasCountdown from '../components/home/ChristmasCountdown.jsx'
 import FestiveDivider from '../components/home/FestiveDivider.jsx'
 import GalleryCarousel from '../components/home/GalleryCarousel.jsx'
+import HeroBackground from '../components/home/HeroBackground.jsx'
 import ModsPreview from '../components/home/ModsPreview.jsx'
 import OnlineNow from '../components/home/OnlineNow.jsx'
 import Reveal from '../components/home/Reveal.jsx'
@@ -27,11 +28,9 @@ export default function Home() {
     <>
       <title>{t('home.title', { name: SITE_NAME })}</title>
 
-      {/* Hero. La imagen de fondo es public/img/hero/hero.jpeg: reemplázala por la que prefieras */}
-      <section
-        className="relative flex min-h-[calc(100dvh-3.5rem)] flex-col items-center justify-center bg-cover bg-center px-4 pt-20 pb-16 text-center"
-        style={{ backgroundImage: 'url(/img/hero/hero.jpeg)' }}
-      >
+      {/* Hero. El fondo rota entre las fotos de public/data/gallery.json (ver HeroBackground) */}
+      <section className="relative flex min-h-[calc(100dvh-3.5rem)] flex-col items-center justify-center px-4 pt-20 pb-16 text-center">
+        <HeroBackground />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-night-950/70 via-night-950/50 to-night-900"

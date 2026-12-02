@@ -1,6 +1,6 @@
 [
   {
-    "src": "/img/gallery/aurora.jpeg",
+    "src": "/img/gallery/aurora.webp",
     "title": {
       "en": "Auroras over the village",
       "es": "Auroras sobre la aldea"
@@ -11,7 +11,7 @@
     }
   },
   {
-    "src": "/img/gallery/santi-luis-aurora.jpeg",
+    "src": "/img/gallery/santi-luis-aurora.webp",
     "title": {
       "en": "Sleigh under the aurora",
       "es": "Trineo bajo la aurora"
@@ -22,7 +22,7 @@
     }
   },
   {
-    "src": "/img/gallery/casa-luis.jpeg",
+    "src": "/img/gallery/casa-luis.webp",
     "title": {
       "en": "Luis's house",
       "es": "La casa de Luis"
@@ -33,7 +33,7 @@
     }
   },
   {
-    "src": "/img/gallery/house.jpeg",
+    "src": "/img/gallery/house.webp",
     "title": {
       "en": "The gingerbread house",
       "es": "La casa de jengibre"
@@ -44,7 +44,7 @@
     }
   },
   {
-    "src": "/img/gallery/sapored-trineo.jpeg",
+    "src": "/img/gallery/sapored-trineo.webp",
     "title": {
       "en": "Sleighing down the mountain",
       "es": "Bajando la montaña en trineo"
@@ -55,7 +55,7 @@
     }
   },
   {
-    "src": "/img/gallery/santi-luis-novios.jpeg",
+    "src": "/img/gallery/santi-luis-novios.webp",
     "title": {
       "en": "Santi and Luis, together on the sleigh",
       "es": "Santi y Luis, juntos en el trineo"
@@ -66,7 +66,7 @@
     }
   },
   {
-    "src": "/img/gallery/caba%C3%B1a-god.png",
+    "src": "/img/gallery/caba%C3%B1a-god.webp",
     "title": {
       "en": "Winter sun over the cabin",
       "es": "Sol de invierno sobre la cabaña"
@@ -77,7 +77,7 @@
     }
   },
   {
-    "src": "/img/gallery/casas-jodidas.png",
+    "src": "/img/gallery/casas-jodidas.webp",
     "title": {
       "en": "The village from above",
       "es": "La aldea desde las alturas"
@@ -88,7 +88,7 @@
     }
   },
   {
-    "src": "/img/gallery/noche-auroras.png",
+    "src": "/img/gallery/noche-auroras.webp",
     "title": {
       "en": "Aurora night on the hill",
       "es": "Noche de auroras en la colina"
@@ -99,7 +99,7 @@
     }
   },
   {
-    "src": "/img/gallery/paisaje-nevado.png",
+    "src": "/img/gallery/paisaje-nevado.webp",
     "title": {
       "en": "The house on the snowy mountain",
       "es": "La casa en la montaña nevada"

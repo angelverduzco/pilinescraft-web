@@ -66,19 +66,19 @@ public/
 
 ## Cómo actualizar el contenido
 
-| Quiero…                         | Edito…                                                                                              |
-| ------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Cambiar la versión de Minecraft | `SERVER` en `src/config.js`                                                                         |
-| Cambiar los pasos o reglas      | `public/data/site.json` (`steps`, `rules`, `modpackUrl`, `prismUrl`); los textos llevan `en` y `es` |
-| Añadir o editar un mod          | `public/data/mods.json` (texto en `en` y `es`)                                                      |
-| Poner enlaces a un mod          | `"links": [{ "label": "Modrinth", "url": "https://…" }]` en su entrada de `mods.json`               |
-| Dar detalle a un mod            | `"detail": true` en su entrada y un archivo `public/data/mods/<id>.json` (ver `waystones`)          |
-| Añadir fotos a la galería       | Copiar la imagen a `public/img/gallery/` y añadir una entrada en `public/data/gallery.json`         |
-| Cambiar la imagen de portada    | Reemplazar `public/img/hero/hero.jpeg`                                                              |
-| Estado del servidor             | `public/data/status.json`, que escribe el servidor (formato en `CLAUDE.md`)                         |
-| Actualizar estadísticas         | Reemplazar `public/data/stats.json` (formato de `world/stats` de Minecraft con `uuid` y `name`)     |
-| Añadir un ranking               | `src/lib/leaderboards.js`, su título en `src/i18n/messages/` y la métrica en `src/lib/stats.js`     |
-| Traducir un mob o bloque        | `public/data/names.json` (`es` completo; `en` solo para los IDs de mods)                            |
-| Cambiar un texto de la interfaz | `src/i18n/messages/en.js` y `es.js` (la misma clave en los dos)                                     |
+| Quiero…                         | Edito…                                                                                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Cambiar la versión de Minecraft | `SERVER` en `src/config.js`                                                                                                   |
+| Cambiar los pasos o reglas      | `public/data/site.json` (`steps`, `rules`, `modpackUrl`, `prismUrl`); los textos llevan `en` y `es`                           |
+| Añadir o editar un mod          | `public/data/mods.json` (texto en `en` y `es`)                                                                                |
+| Poner enlaces a un mod          | `"links": [{ "label": "Modrinth", "url": "https://…" }]` en su entrada de `mods.json`                                         |
+| Dar detalle a un mod            | `"detail": true` en su entrada y un archivo `public/data/mods/<id>.json` (ver `waystones`)                                    |
+| Añadir fotos a la galería       | Copiar la imagen a `public/img/gallery/` y añadir una entrada en `public/data/gallery.json`                                   |
+| Cambiar el fondo del hero       | Se rota solo entre las fotos de `gallery.json`; `public/img/hero/hero.jpeg` es el respaldo y la imagen al compartir el enlace |
+| Estado del servidor             | `public/data/status.json`, que escribe el servidor (formato en `CLAUDE.md`)                                                   |
+| Actualizar estadísticas         | Reemplazar `public/data/stats.json` (formato de `world/stats` de Minecraft con `uuid` y `name`)                               |
+| Añadir un ranking               | `src/lib/leaderboards.js`, su título en `src/i18n/messages/` y la métrica en `src/lib/stats.js`                               |
+| Traducir un mob o bloque        | `public/data/names.json` (`es` completo; `en` solo para los IDs de mods)                                                      |
+| Cambiar un texto de la interfaz | `src/i18n/messages/en.js` y `es.js` (la misma clave en los dos)                                                               |
 
 Cada entrada de `gallery.json` admite `src`, `title`, `description` (ambos `{ en, es }`) y, opcionalmente, `thumb`, `author` y `date` (`AAAA-MM-DD`).

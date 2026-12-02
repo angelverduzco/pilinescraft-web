@@ -28,6 +28,7 @@ No hay tests automatizados. Verificar con `lint`, `format:check`, `build`, `name
 - **Rankings:** quien tiene 0 en una métrica no entra en el ranking.
 - **Tooltip:** se oculta con `display: none`, no con `invisible`. Con `invisible` ocupaba espacio y desbordaba en móvil.
 - **Luces navideñas:** `ChristmasLights` no fija su posición; quien lo use debe pasar `relative` o `absolute` en `className`.
+- **Fondo del hero:** `HeroBackground` rota (cada 8 s, con fundido) entre las fotos de `gallery.json`, en su orden. Descarga cada foto antes de mostrarla y solo mantiene 2 capas. Con movimiento reducido se queda en la primera. `hero.jpeg` queda como respaldo si `gallery.json` falla y como imagen de Open Graph.
 - **Scrollbar y overflow:** `scrollbar-gutter: stable` y `overflow-x: clip` en `src/index.css` evitan saltos y scroll horizontal; no quitarlos.
 - **Fuente pixel:** Press Start 2P solo tiene peso 400. No usar `font-bold` con `font-pixel`, y usar tamaños pequeños.
 - **Mod cards:** el enlace del título cubre toda la tarjeta (`::after`). Por eso los enlaces externos van fuera de ese enlace.
