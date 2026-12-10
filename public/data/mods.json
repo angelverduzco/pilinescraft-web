@@ -4,7 +4,14 @@
       "id": "christmas",
       "label": {
         "en": "Christmas",
-        "es": "Navideños"
+        "es": "Navidad"
+      }
+    },
+    {
+      "id": "performance",
+      "label": {
+        "en": "Performance",
+        "es": "Rendimiento"
       }
     },
     {
@@ -31,30 +38,434 @@
   ],
   "mods": [
     {
+      "id": "iris-shaders",
+      "name": "Iris Shaders",
+      "category": "decoration",
+      "icon": "🌅",
+      "summary": {
+        "en": "Modern shader pack loader compatible with existing OptiFine shader packs.",
+        "es": "Cargador moderno de shaders compatible con paquetes de shaders de OptiFine."
+      },
+      "highlights": {
+        "en": [
+          "Supports OptiFine shader packs",
+          "Modern rendering pipeline",
+          "Built for shader customization"
+        ],
+        "es": [
+          "Compatible con shaders de OptiFine",
+          "Renderizado moderno de shaders",
+          "Ideal para mejorar la iluminación"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/iris"
+        }
+      ]
+    },
+    {
+      "id": "ferritecore",
+      "name": "FerriteCore",
+      "category": "performance",
+      "icon": "🧠",
+      "summary": {
+        "en": "Reduces game memory usage on both client and server.",
+        "es": "Reduce el consumo de memoria RAM tanto en el cliente como en el servidor."
+      },
+      "highlights": {
+        "en": [
+          "Lower RAM consumption",
+          "Works on client and server",
+          "Lightweight optimization"
+        ],
+        "es": [
+          "Menor uso de memoria RAM",
+          "Funciona en cliente y servidor",
+          "Optimización ligera sin cambios jugables"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/ferrite-core"
+        }
+      ]
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "category": "performance",
+      "icon": "⚡",
+      "summary": {
+        "en": "No-compromises game logic optimization mod for single-player and servers.",
+        "es": "Optimización de lógica del juego sin alterar mecánicas para un jugador o servidores."
+      },
+      "highlights": {
+        "en": [
+          "Improves server tick and game logic performance",
+          "Vanilla-faithful behavior",
+          "Great for multiplayer servers"
+        ],
+        "es": [
+          "Mejora el rendimiento de la lógica del juego",
+          "Respeta el comportamiento vanilla",
+          "Muy útil en servidores multijugador"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/lithium"
+        }
+      ]
+    },
+    {
+      "id": "xaeros-world-map",
+      "name": "Xaero's World Map",
+      "category": "adventure",
+      "icon": "🗺️",
+      "summary": {
+        "en": "Adds a full-screen world map showing explored areas.",
+        "es": "Añade un mapa del mundo a pantalla completa con las zonas exploradas."
+      },
+      "highlights": {
+        "en": [
+          "Full-screen exploration map",
+          "Tracks explored terrain",
+          "Pairs with Xaero's Minimap"
+        ],
+        "es": [
+          "Mapa a pantalla completa de exploración",
+          "Registra las zonas ya visitadas",
+          "Se complementa con Xaero's Minimap"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/xaeros-world-map"
+        }
+      ]
+    },
+    {
+      "id": "appleskin",
+      "name": "AppleSkin",
+      "category": "utility",
+      "icon": "🍎",
+      "summary": {
+        "en": "Adds food and hunger HUD improvements such as saturation and exhaustion info.",
+        "es": "Mejora el HUD de comida y hambre mostrando saturación y valores de alimentos."
+      },
+      "highlights": {
+        "en": [
+          "Shows hunger and saturation preview",
+          "Helpful HUD details while eating",
+          "Client and server friendly"
+        ],
+        "es": [
+          "Muestra saturación y hambre restaurada",
+          "Información clara en el HUD",
+          "Útil en supervivencia y servidores"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/appleskin"
+        }
+      ]
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items (JEI)",
+      "category": "utility",
+      "icon": "📖",
+      "summary": {
+        "en": "Lets you browse items and check crafting recipes in-game.",
+        "es": "Permite consultar ítems y ver recetas de crafteo dentro del juego."
+      },
+      "highlights": {
+        "en": [
+          "Searchable item list",
+          "View crafting and usage recipes",
+          "Essential reference tool"
+        ],
+        "es": [
+          "Buscador rápido de ítems",
+          "Consulta recetas y usos al instante",
+          "Referencia práctica para el modpack"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/jei"
+        }
+      ]
+    },
+    {
+      "id": "modernfix",
+      "name": "ModernFix",
+      "category": "performance",
+      "icon": "🛠️",
+      "summary": {
+        "en": "Improves performance, lowers memory usage, and fixes bugs alongside other performance mods.",
+        "es": "Mejora el rendimiento, reduce el uso de memoria y corrige errores junto a otros mods de optimización."
+      },
+      "highlights": {
+        "en": [
+          "Reduces memory footprint",
+          "Fixes common performance issues",
+          "Compatible with other optimization mods"
+        ],
+        "es": [
+          "Reduce el consumo de memoria",
+          "Corrige fallos y cuellos de botella",
+          "Compatible con otros mods de rendimiento"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/modernfix"
+        }
+      ]
+    },
+    {
+      "id": "inventory-profiles-next",
+      "name": "Inventory Profiles Next",
+      "category": "utility",
+      "icon": "🎒",
+      "summary": {
+        "en": "Adds inventory sorting, item moving, locked slots, and gear sets.",
+        "es": "Añade ordenamiento de inventario, mover ítems iguales, bloqueo de ranuras y sets de equipo."
+      },
+      "highlights": {
+        "en": [
+          "One-click inventory and chest sorting",
+          "Locked slots and gear sets",
+          "Faster inventory management"
+        ],
+        "es": [
+          "Ordena inventarios y cofres fácilmente",
+          "Bloquea ranuras y guarda sets de equipo",
+          "Agiliza la gestión de objetos"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/inventory-profiles-next"
+        }
+      ]
+    },
+    {
+      "id": "waystones",
+      "name": "Waystones",
+      "category": "adventure",
+      "icon": "🪨",
+      "summary": {
+        "en": "Adds craftable waystones and warp scrolls to teleport between discovered locations.",
+        "es": "Añade piedras de teletransporte crafteables y pergaminos para viajar entre lugares."
+      },
+      "highlights": {
+        "en": [
+          "Craftable waystones and warp scrolls",
+          "Fast travel across the world",
+          "Great for multiplayer hubs"
+        ],
+        "es": [
+          "Piedras y pergaminos crafteables",
+          "Viaje rápido entre ubicaciones",
+          "Ideal para puntos clave del servidor"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/waystones"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/waystones"
+        }
+      ]
+    },
+    {
+      "id": "carry-on",
+      "name": "Carry On",
+      "category": "utility",
+      "icon": "📦",
+      "summary": {
+        "en": "Lets you pick up and carry tile entities and small mobs without breaking them.",
+        "es": "Permite levantar y cargar bloques con inventario/entidad y mobs pequeños."
+      },
+      "highlights": {
+        "en": [
+          "Keeps chest contents and block state",
+          "Carry smaller mobs around",
+          "No special tool required"
+        ],
+        "es": [
+          "Conserva el contenido y estado de los bloques",
+          "Permite mover mobs pequeños",
+          "No requiere herramientas especiales"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/carry-on"
+        }
+      ]
+    },
+    {
+      "id": "trinkets",
+      "name": "Trinkets",
+      "category": "utility",
+      "icon": "💍",
+      "summary": {
+        "en": "Data-driven accessory slot system used by compatible equipment mods.",
+        "es": "Sistema de ranuras para accesorios utilizado por mods compatibles."
+      },
+      "highlights": {
+        "en": [
+          "Adds accessory slot groups",
+          "Data-driven configuration",
+          "Supports accessory mods like backpacks"
+        ],
+        "es": [
+          "Añade ranuras dedicadas para accesorios",
+          "Configurable mediante datos",
+          "Sirve de base para mods compatibles"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/trinkets"
+        }
+      ]
+    },
+    {
+      "id": "travelers-backpack",
+      "name": "Traveler's Backpack",
+      "category": "adventure",
+      "icon": "🧳",
+      "summary": {
+        "en": "Adds customizable, upgradeable backpacks with storage, tanks, and sleeping bag features.",
+        "es": "Añade mochilas mejorables y personalizables con almacenamiento, tanques y saco de dormir."
+      },
+      "highlights": {
+        "en": [
+          "Upgradeable tiers and functional upgrades",
+          "Can be placed in the world or worn",
+          "Includes sleeping bag and fluid tanks"
+        ],
+        "es": [
+          "Niveles mejorables y mejoras funcionales",
+          "Se pueden colocar en el mundo o equipar",
+          "Incluye saco de dormir y tanques"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/travelersbackpack"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/travelers-backpack"
+        }
+      ]
+    },
+    {
       "id": "tectonic",
       "name": "Tectonic",
       "category": "adventure",
       "icon": "🏔️",
       "summary": {
-        "en": "Rewrites world generation with taller mountains, deeper oceans and spectacular landscapes.",
-        "es": "Reescribe la generación del mundo con montañas más altas, océanos más profundos y paisajes espectaculares."
+        "en": "Rewrites world generation with massive mountain ranges, deeper oceans, underground rivers, and dramatic terrain.",
+        "es": "Reescribe la generación del mundo con cordilleras enormes, océanos más profundos, ríos subterráneos y terreno espectacular."
       },
       "highlights": {
         "en": [
-          "Huge mountains and mountain ranges",
-          "Deeper oceans and rivers",
-          "Keeps the vanilla biomes"
+          "Huge mountain ranges and continents",
+          "Deeper oceans and underground rivers",
+          "Compatible with vanilla biomes and worldgen mods"
         ],
         "es": [
-          "Montañas y cordilleras enormes",
-          "Océanos y ríos más profundos",
-          "Mantiene los biomas de siempre"
+          "Cordilleras enormes y continentes amplios",
+          "Océanos más profundos y ríos subterráneos",
+          "Mantiene los biomas vanilla y compatibilidad con otros mods"
         ]
       },
       "links": [
         {
           "label": "Modrinth",
           "url": "https://modrinth.com/mod/tectonic"
+        }
+      ]
+    },
+    {
+      "id": "another-furniture",
+      "name": "Another Furniture",
+      "category": "decoration",
+      "icon": "🪑",
+      "summary": {
+        "en": "Adds vanilla-styled furniture blocks like chairs, tables, shelves, and curtains.",
+        "es": "Añade muebles de estilo vanilla como sillas, mesas, estantes y cortinas."
+      },
+      "highlights": {
+        "en": [
+          "Vanilla-consistent block style",
+          "Chairs, tables, benches, and shelves",
+          "Great for interior decoration"
+        ],
+        "es": [
+          "Estética fiel al estilo vanilla",
+          "Sillas, mesas, bancos y estantes",
+          "Ideal para decorar interiores"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/another-furniture"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/another-furniture"
+        }
+      ]
+    },
+    {
+      "id": "right-click-harvest",
+      "name": "RightClickHarvest",
+      "category": "utility",
+      "icon": "🌾",
+      "summary": {
+        "en": "Allows harvesting and replanting mature crops with a right click.",
+        "es": "Permite cosechar y replantar cultivos maduros con clic derecho."
+      },
+      "highlights": {
+        "en": [
+          "Harvest and replant in one click",
+          "Speeds up farming",
+          "Server-friendly utility"
+        ],
+        "es": [
+          "Cosecha y replanta con un clic derecho",
+          "Acelera las granjas y cultivos",
+          "Práctico en supervivencia"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/rightclickharvest"
         }
       ]
     },
@@ -68,7 +479,11 @@
         "es": "Tala un árbol completo rompiendo un solo bloque."
       },
       "highlights": {
-        "en": ["The whole tree falls at once", "Respects tool durability", "Works with big trees"],
+        "en": [
+          "The whole tree falls at once",
+          "Respects tool durability",
+          "Works with big trees"
+        ],
         "es": [
           "Cae el árbol entero de una vez",
           "Respeta la durabilidad de la herramienta",
@@ -83,22 +498,114 @@
       ]
     },
     {
-      "id": "snow-real-magic",
-      "name": "Snow! Real Magic!",
-      "category": "christmas",
-      "icon": "❄️",
+      "id": "neat",
+      "name": "Neat",
+      "category": "utility",
+      "icon": "❤️",
       "summary": {
-        "en": "More realistic snow that piles up on plants, stairs and blocks.",
-        "es": "Nieve más realista que se acumula sobre plantas, escaleras y bloques."
+        "en": "Displays minimalist health and entity unit frames above mobs and players.",
+        "es": "Muestra indicadores minimalistas de vida y datos sobre mobs y entidades."
       },
       "highlights": {
-        "en": ["Layered snow", "Piles up on the terrain", "Improved winter weather"],
-        "es": ["Nieve en capas", "Acumulación sobre el terreno", "Clima invernal mejorado"]
+        "en": [
+          "Clean health bar above entities",
+          "Minimalist HUD integration",
+          "Client-side display"
+        ],
+        "es": [
+          "Barra de vida discreta sobre entidades",
+          "Interfaz limpia y minimalista",
+          "Solo del lado del cliente"
+        ]
       },
       "links": [
         {
           "label": "Modrinth",
-          "url": "https://modrinth.com/mod/snow-real-magic"
+          "url": "https://modrinth.com/mod/neat"
+        }
+      ]
+    },
+    {
+      "id": "incendium-legacy",
+      "name": "Incendium Legacy",
+      "category": "adventure",
+      "icon": "🔥",
+      "summary": {
+        "en": "Completely overhauls the Nether with 8 new biomes, challenging structures, custom mobs, and unique weapons.",
+        "es": "Rediseña por completo el Nether con 8 biomas nuevos, estructuras desafiantes, mobs propios y armas únicas."
+      },
+      "highlights": {
+        "en": [
+          "8 unique Nether biomes to explore",
+          "9+ large structures like the Forbidden Castle and Sanctum",
+          "Over 25 custom weapons, armor, and special items"
+        ],
+        "es": [
+          "8 biomas únicos en el Nether para explorar",
+          "Más de 9 estructuras grandes como el Castillo Prohibido",
+          "Más de 25 armas, armaduras e ítems especiales"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/datapack/incendium"
+        }
+      ]
+    },
+    {
+      "id": "emotecraft",
+      "name": "Emotecraft",
+      "category": "decoration",
+      "icon": "💃",
+      "summary": {
+        "en": "Play built-in or custom player emotes and animations, synced across the server.",
+        "es": "Reproduce emotes y animaciones personalizadas o incluidas, sincronizadas en el servidor."
+      },
+      "highlights": {
+        "en": [
+          "Built-in and custom emotes",
+          "Emote wheel hotkey for quick playback",
+          "Automatic server-side emote syncing"
+        ],
+        "es": [
+          "Emotes incluidos y personalizados",
+          "Rueda de selección rápida con tecla",
+          "Sincronización automática en el servidor"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/emotecraft"
+        }
+      ]
+    },
+    {
+      "id": "trade-cycling",
+      "name": "Trade Cycling",
+      "category": "utility",
+      "icon": "🔄",
+      "summary": {
+        "en": "Lets you cycle villager trades with a button instead of breaking workstations.",
+        "es": "Permite rotar los intercambios de aldeanos sin tener que romper su mesa de trabajo."
+      },
+      "highlights": {
+        "en": [
+          "Cycle trades with a single click",
+          "Avoids breaking and replacing blocks",
+          "Saves time in trading halls"
+        ],
+        "es": [
+          "Rota oficios y trades con un botón",
+          "Evita romper y recolocar bloques",
+          "Ahorra tiempo al comerciar"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/trade-cycling"
         }
       ]
     },
@@ -108,73 +615,29 @@
       "category": "christmas",
       "icon": "🎄",
       "summary": {
-        "en": "Christmas decorations to liven up your base with ornaments, lights and gifts.",
-        "es": "Decoración navideña para ambientar tu base con adornos, luces y regalos."
+        "en": "Adds sleds, winter and Christmas-themed blocks, and festive villager details.",
+        "es": "Añade trineos, bloques invernales y navideños, y detalles festivos para aldeanos."
       },
       "highlights": {
         "en": [
-          "Festive ornaments and lights",
-          "Gifts and seasonal details",
-          "Perfect for decorating at Christmas"
+          "Winter and Christmas blocks",
+          "Rideable sleds",
+          "Festive atmosphere for the server"
         ],
         "es": [
-          "Adornos y luces festivas",
-          "Regalos y detalles de temporada",
-          "Ideal para decorar en Navidad"
+          "Bloques temáticos de invierno y Navidad",
+          "Trineos para deslizarse",
+          "Aporta ambiente navideño al servidor"
         ]
       },
       "links": [
         {
           "label": "Modrinth",
-          "url": "https://modrinth.com/mod/waystones"
+          "url": "https://modrinth.com/mod/snowy-spirit"
         },
         {
           "label": "Blocks Items",
           "url": "https://blocksitems.com/mods/snowy-spirit"
-        }
-      ]
-    },
-    {
-      "id": "infinite-trading",
-      "name": "Infinite Trading",
-      "category": "utility",
-      "icon": "🤝",
-      "summary": {
-        "en": "Villager trades never run out.",
-        "es": "Los intercambios con aldeanos nunca se agotan."
-      },
-      "highlights": {
-        "en": ["Unlimited trade uses", "No waiting for restocks", "Saves time with villagers"],
-        "es": [
-          "Tratos sin límite de usos",
-          "Sin esperar a que se reabastezcan",
-          "Ahorra tiempo con los aldeanos"
-        ]
-      },
-      "links": [
-        {
-          "label": "Modrinth",
-          "url": "https://modrinth.com/mod/infinite-trading"
-        }
-      ]
-    },
-    {
-      "id": "jei",
-      "name": "Just Enough Items",
-      "category": "utility",
-      "icon": "📖",
-      "summary": {
-        "en": "Look up the recipes and uses of any item without leaving the game.",
-        "es": "Consulta las recetas y usos de cualquier objeto sin salir del juego."
-      },
-      "highlights": {
-        "en": ["Search any item", "See recipes and uses", "Bookmark favorites"],
-        "es": ["Buscar cualquier objeto", "Ver recetas y usos", "Marcar favoritos"]
-      },
-      "links": [
-        {
-          "label": "Modrinth",
-          "url": "https://modrinth.com/mod/jei"
         }
       ]
     },
@@ -184,15 +647,19 @@
       "category": "decoration",
       "icon": "🖼️",
       "summary": {
-        "en": "Bigger and more varied paintings, and the ability to create your own.",
-        "es": "Cuadros más grandes y variados, y la posibilidad de crear los tuyos."
+        "en": "Create custom pixel-art paintings and frames in-game, including on servers.",
+        "es": "Crea cuadros personalizados y marcos en el juego, con soporte para servidores."
       },
       "highlights": {
-        "en": ["Paintings in many sizes", "Draw your own paintings", "Decorate walls with art"],
+        "en": [
+          "Custom images and frames",
+          "Multiplayer server support",
+          "No resource pack required for custom art"
+        ],
         "es": [
-          "Pinturas de muchos tamaños",
-          "Dibuja tus propios cuadros",
-          "Decora paredes con arte"
+          "Cuadros personalizados y marcos decorativos",
+          "Funciona en servidores multijugador",
+          "Sin necesidad de crear resource packs manuales"
         ]
       },
       "links": [
@@ -207,146 +674,91 @@
       ]
     },
     {
-      "id": "waystones",
-      "name": "Waystones",
+      "id": "youre-in-grave-danger",
+      "name": "You're in Grave Danger",
       "category": "adventure",
-      "icon": "🌀",
+      "icon": "🪦",
       "summary": {
-        "en": "Teleport stones to travel between discovered places.",
-        "es": "Piedras de teletransporte para viajar entre lugares descubiertos."
+        "en": "Spawns a grave block on death that stores your items and restores inventory layout.",
+        "es": "Genera una lápida al morir que guarda tus objetos y conserva el orden del inventario."
       },
       "highlights": {
-        "en": ["Fast travel", "Waystones spread across the world", "Activated when you visit them"],
-        "es": ["Viaje rápido", "Waystones repartidas por el mundo", "Se activan al visitarlas"]
+        "en": [
+          "Grave block protects items on death",
+          "Restores inventory slot layout",
+          "Configurable behavior"
+        ],
+        "es": [
+          "Bloque de tumba que protege tus ítems al morir",
+          "Restaura la distribución del inventario",
+          "Alta capacidad de configuración"
+        ]
       },
       "links": [
         {
           "label": "Modrinth",
-          "url": "https://modrinth.com/mod/waystones"
+          "url": "https://modrinth.com/mod/yigd"
         },
         {
           "label": "Blocks Items",
-          "url": "https://blocksitems.com/mods/waystones"
+          "url": "https://blocksitems.com/mods/youre-in-grave-danger"
         }
-      ],
-      "detail": true
+      ]
     },
     {
-      "id": "xaeros-minimap",
-      "name": "Xaero's Minimap",
+      "id": "infinite-trading",
+      "name": "Infinite Trading",
       "category": "utility",
-      "icon": "🗺️",
+      "icon": "♾️",
       "summary": {
-        "en": "Minimap with waypoints so you never get lost.",
-        "es": "Minimapa con waypoints para no perderte."
+        "en": "Prevents villager trades from locking up so they stay available.",
+        "es": "Evita que los intercambios de aldeanos se bloqueen y permanezcan disponibles."
       },
       "highlights": {
-        "en": ["Custom waypoints", "Death point marker", "On-screen map of the area"],
+        "en": [
+          "No trade lockouts",
+          "Smooth multiplayer trading",
+          "Server-side mechanic"
+        ],
         "es": [
-          "Waypoints personalizados",
-          "Marcador del punto de muerte",
-          "Mapa de la zona en pantalla"
+          "Sin bloqueo de intercambios",
+          "Comercio continuo en el servidor",
+          "Fácil de usar en supervivencia"
         ]
       },
       "links": [
         {
           "label": "Modrinth",
-          "url": "https://modrinth.com/mod/xaeros-minimap"
+          "url": "https://modrinth.com/mod/infinite-trading"
         }
       ]
     },
     {
-      "id": "emojiful",
-      "name": "Emojiful",
+      "id": "universal-enchants",
+      "name": "Universal Enchants",
       "category": "utility",
-      "icon": "😀",
+      "icon": "✨",
       "summary": {
-        "en": "Send emojis in the chat, with autocomplete and an emoji picker.",
-        "es": "Envía emojis en el chat, con autocompletado y selector de emojis."
-      },
-      "highlights": {
-        "en": ["Emojis in the chat", "Autocomplete and emoji search", "Supports animated emojis"],
-        "es": [
-          "Emojis en el chat",
-          "Autocompletado y búsqueda de emojis",
-          "Compatible con emojis animados"
-        ]
-      },
-      "links": [{ "label": "Modrinth", "url": "https://modrinth.com/mod/emojiful" }]
-    },
-    {
-      "id": "sophisticated-backpacks",
-      "name": "Sophisticated Backpacks",
-      "category": "utility",
-      "icon": "🎒",
-      "summary": {
-        "en": "Backpacks with plenty of storage that you can upgrade with extra features.",
-        "es": "Mochilas con mucho espacio que puedes mejorar con funciones extra."
+        "en": "Allows enchantments to be applied across more tools, weapons, and gear.",
+        "es": "Permite aplicar encantamientos a más herramientas, armas y piezas de equipo."
       },
       "highlights": {
         "en": [
-          "Lots of storage on your back",
-          "Upgrades like magnet, auto-feeding and crafting",
-          "Several tiers and dyeable colors"
+          "Expanded enchantment compatibility",
+          "Configurable enchantment rules",
+          "Enables creative gear combinations"
         ],
         "es": [
-          "Mucho almacenamiento a tu espalda",
-          "Mejoras como imán, comida automática y crafteo",
-          "Varios niveles y colores teñibles"
+          "Mayor compatibilidad de encantamientos",
+          "Reglas configurables",
+          "Permite combinaciones de equipo variadas"
         ]
       },
       "links": [
-        { "label": "Modrinth", "url": "https://modrinth.com/mod/sophisticated-backpacks" },
-        { "label": "Blocks Items", "url": "https://blocksitems.com/mods/sophisticated-backpacks" }
-      ]
-    },
-    {
-      "id": "neat",
-      "name": "Neat",
-      "category": "utility",
-      "icon": "❤️",
-      "summary": {
-        "en": "Shows a health bar above the head of every mob.",
-        "es": "Muestra una barra de vida sobre la cabeza de cada mob."
-      },
-      "highlights": {
-        "en": [
-          "Health bar over every mob",
-          "See how much life they have left",
-          "Simple and clean look"
-        ],
-        "es": [
-          "Barra de vida sobre cada mob",
-          "Ve cuánta vida les queda",
-          "Aspecto simple y limpio"
-        ]
-      },
-      "links": [{ "label": "Modrinth", "url": "https://modrinth.com/mod/neat" }]
-    },
-    {
-      "id": "nirvana",
-      "name": "Nirvana",
-      "category": "adventure",
-      "icon": "🌿",
-      "summary": {
-        "en": "Adds hemp to the game in a way that stays close to the Minecraft style.",
-        "es": "Añade cáñamo al juego de una forma que se mantiene cercana al estilo de Minecraft."
-      },
-      "highlights": {
-        "en": [
-          "Adds hemp to the game",
-          "Fits the vanilla Minecraft feel",
-          "Blends in with the existing content"
-        ],
-        "es": [
-          "Añade cáñamo al juego",
-          "Encaja con el estilo de Minecraft",
-          "Se integra con el contenido existente"
-        ]
-      },
-      "links": [
-        { "label": "Modrinth", "url": "https://modrinth.com/mod/nirvana-mod" },
-        { "label": "Blocks Items", "url": "https://blocksitems.com/mods/nirvana" }
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/universal-enchants"
+        }
       ]
     }
   ]
