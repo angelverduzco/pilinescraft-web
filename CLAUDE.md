@@ -39,4 +39,5 @@ No hay tests automatizados. Verificar con `lint`, `format:check`, `build`, `name
 - Descripciones de mods generadas por IA y sus traducciones: revisarlas. Solo Waystones tiene detalle real, y es de ejemplo.
 - Faltan los `links` de los demás mods.
 - Reglas en `site.json`: provisionales, tomadas de la referencia de diseño.
+- Consejos en `public/data/tips.json` (`/tips`): lista plana de `{ title, text }` en `{en,es}`. Los dos actuales son de ejemplo; sustituirlos por consejos reales.
 - Fotos de la galería en WebP y autor/fecha por foto.

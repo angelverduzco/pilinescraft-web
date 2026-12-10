@@ -1,0 +1,32 @@
+[
+  {
+    "title": {
+      "en": "Add custom Emotecraft emotes",
+      "es": "Añade emotes personalizados a Emotecraft"
+    },
+    "text": {
+      "en": "Download emotes from emotes.redlance.org, open the Emotecraft menu in-game (default key B, or rebind it first), click 'Open Emotes Folder', and drop your .emotecraft or .json files inside. Reopen the menu to see them—the server will sync them automatically with other players.",
+      "es": "Descarga emotes desde emotes.redlance.org, abre el menú de Emotecraft en el juego (tecla B por defecto, o cámbiala primero), haz clic en 'Open Emotes Folder' y pega ahí tus archivos .emotecraft o .json. Vuelve a abrir el menú para verlos; el servidor los sincronizará automáticamente con los demás jugadores."
+    }
+  },
+  {
+    "title": {
+      "en": "Fix keybind conflicts with Waystones & Backpack (B)",
+      "es": "Resuelve conflictos de teclas con Waystones y la mochila (B)"
+    },
+    "text": {
+      "en": "Waystones, Emotecraft, and Traveler's Backpack all use the B key by default. Go to Options > Controls > Key Binds, filter by 'Key: B', and reassign conflicting actions—for example, set a separate key for 'Open Backpack' under Traveler's Backpack so you can open your equipped backpack directly without overlapping with Waystones or Emotecraft.",
+      "es": "Waystones, Emotecraft y Traveler's Backpack usan la tecla B por defecto. Entra a Opciones > Controles > Asignación de teclas, filtra por 'Tecla: B' y reasigna las acciones en conflicto; por ejemplo, configura una tecla distinta para 'Open Backpack' en la sección de Traveler's Backpack para abrir tu mochila equipada directamente sin que choque con Waystones o Emotecraft."
+    }
+  },
+  {
+    "title": {
+      "en": "Customize Inventory Profiles Next (R + C)",
+      "es": "Configura Inventory Profiles Next (R + C)"
+    },
+    "text": {
+      "en": "Press R + C in-game to open the Inventory Profiles Next (IPN) settings menu. From there you can adjust sorting rules, toggle inventory buttons, lock specific slots, and set up quick gear sets.",
+      "es": "Presiona R + C dentro del juego para abrir el menú de configuración de Inventory Profiles Next (IPN). Desde ahí puedes ajustar las reglas de ordenamiento, mostrar u ocultar botones del inventario, bloquear ranuras y configurar sets rápidos de equipo."
+    }
+  }
+]

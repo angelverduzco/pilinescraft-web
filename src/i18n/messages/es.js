@@ -19,6 +19,7 @@ export default {
     status: 'Estado',
     gallery: 'Galería',
     rules: 'Reglas',
+    tips: 'Consejos',
   },
   lang: { label: 'Idioma' },
   footer: {
@@ -204,6 +205,11 @@ export default {
     title: 'Reglas del servidor',
     subtitle: 'Para que todos disfrutemos de una Navidad feliz.',
     error: 'No pudimos cargar las reglas. Inténtalo de nuevo.',
+  },
+  tips: {
+    title: 'Consejos',
+    subtitle: 'Pequeñas recomendaciones para sacarle partido al servidor y a sus mods.',
+    error: 'No pudimos cargar los consejos. Inténtalo de nuevo.',
   },
   notFound: {
     subtitle: 'Este bloque no existe… quizá se lo llevó un creeper.',

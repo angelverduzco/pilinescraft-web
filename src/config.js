@@ -10,6 +10,7 @@ export const ROUTES = {
   status: '/status',
   gallery: '/gallery',
   rules: '/rules',
+  tips: '/tips',
 }
 export const playerPath = (name) => `${ROUTES.players}/${encodeURIComponent(name)}`
 export const modPath = (id) => `${ROUTES.mods}/${id}`
@@ -24,6 +25,7 @@ export const NAV_ITEMS = [
   { to: ROUTES.status, key: 'nav.status' },
   { to: ROUTES.gallery, key: 'nav.gallery' },
   { to: ROUTES.rules, key: 'nav.rules' },
+  { to: ROUTES.tips, key: 'nav.tips' },
 ]
 
 /** Datos públicos del servidor. */

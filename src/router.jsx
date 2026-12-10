@@ -29,6 +29,7 @@ export const router = createBrowserRouter([
           { path: 'status', lazy: page(() => import('./pages/Estado.jsx')) },
           { path: 'gallery', lazy: page(() => import('./pages/Galeria.jsx')) },
           { path: 'rules', lazy: page(() => import('./pages/Reglas.jsx')) },
+          { path: 'tips', lazy: page(() => import('./pages/Tips.jsx')) },
 
           // Rutas antiguas en español: se mantienen para no romper enlaces ya compartidos
           redirect('como-entrar', ROUTES.join),

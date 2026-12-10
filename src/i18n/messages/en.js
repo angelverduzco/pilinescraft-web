@@ -19,6 +19,7 @@ export default {
     status: 'Status',
     gallery: 'Gallery',
     rules: 'Rules',
+    tips: 'Tips',
   },
   lang: { label: 'Language' },
   footer: {
@@ -203,6 +204,11 @@ export default {
     title: 'Server rules',
     subtitle: 'So we can all enjoy a happy Christmas.',
     error: "We couldn't load the rules. Please try again.",
+  },
+  tips: {
+    title: 'Tips',
+    subtitle: 'Small recommendations to make the most of the server and its mods.',
+    error: "We couldn't load the tips. Please try again.",
   },
   notFound: {
     subtitle: "This block doesn't exist… maybe a creeper took it.",

@@ -18,7 +18,7 @@ export default function LanguageSwitcher({ className = '' }) {
           lang={code}
           aria-pressed={code === locale}
           onClick={() => setLocale(code)}
-          className={`px-2.5 py-2 font-pixel text-[10px] leading-none uppercase transition-colors ${
+          className={`px-2.5 py-2 font-pixel text-[10px] leading-none uppercase transition-colors cursor-pointer ${
             code === locale ? 'bg-xmas-gold text-night-950' : 'text-snow/80 hover:bg-white/10'
           }`}
         >
