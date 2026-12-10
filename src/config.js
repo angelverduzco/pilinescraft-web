@@ -13,7 +13,6 @@ export const ROUTES = {
   tips: '/tips',
 }
 export const playerPath = (name) => `${ROUTES.players}/${encodeURIComponent(name)}`
-export const modPath = (id) => `${ROUTES.mods}/${id}`
 
 /** Fuente única de la navegación: la usan Navbar (escritorio y móvil). `key` es una clave i18n. */
 export const NAV_ITEMS = [

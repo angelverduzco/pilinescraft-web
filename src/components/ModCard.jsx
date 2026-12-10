@@ -1,12 +1,8 @@
 import { ExternalLink, Star } from 'lucide-react'
-import { Link } from 'react-router'
-import { modPath } from '../config.js'
 import { useI18n } from '../hooks/useI18n.js'
 
 /**
  * Tarjeta de un mod (icono, nombre, categoría, resumen, características y enlaces externos).
- * Toda la tarjeta lleva a la página del mod mediante un "stretched link" (el enlace del título
- * se extiende con ::after) para poder tener además enlaces externos dentro sin anidar <a>.
  */
 export default function ModCard({ mod, categoryLabel, as: Heading = 'h2' }) {
   const { tr } = useI18n()
@@ -19,11 +15,7 @@ export default function ModCard({ mod, categoryLabel, as: Heading = 'h2' }) {
           {mod.icon}
         </span>
         <div className="min-w-0">
-          <Heading className="font-pixel text-sm leading-snug">
-            <Link to={modPath(mod.id)} className="after:absolute after:inset-0 after:content-['']">
-              {mod.name}
-            </Link>
-          </Heading>
+          <Heading className="font-pixel text-sm leading-snug">{mod.name}</Heading>
           {categoryLabel && (
             <p className="mt-1 text-xs font-semibold text-xmas-green-light">{categoryLabel}</p>
           )}

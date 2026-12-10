@@ -22,7 +22,6 @@ export const router = createBrowserRouter([
           { index: true, lazy: page(() => import('./pages/Home.jsx')) },
           { path: 'how-to-join', lazy: page(() => import('./pages/ComoEntrar.jsx')) },
           { path: 'mods', lazy: page(() => import('./pages/Mods.jsx')) },
-          { path: 'mods/:id', lazy: page(() => import('./pages/ModDetail.jsx')) },
           { path: 'players', lazy: page(() => import('./pages/Jugadores.jsx')) },
           { path: 'players/:name', lazy: page(() => import('./pages/JugadorDetail.jsx')) },
           { path: 'leaderboard', lazy: page(() => import('./pages/Tops.jsx')) },

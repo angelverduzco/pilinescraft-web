@@ -14,7 +14,7 @@ No hay tests automatizados. Verificar con `lint`, `format:check`, `build`, `name
 ## Reglas de código
 
 - **Todo texto nuevo de la interfaz va en `src/i18n/messages/en.js` y `es.js`, con la misma clave.** Los textos de los JSON de `public/data/` van como `{ "en": "…", "es": "…" }`.
-- Las rutas se toman de `ROUTES` en `src/config.js` (`playerPath()`, `modPath()`); no escribirlas a mano. Las rutas están en inglés; las antiguas en español redirigen.
+- Las rutas se toman de `ROUTES` en `src/config.js` (`playerPath()`); no escribirlas a mano. Las rutas están en inglés; las antiguas en español redirigen.
 - Lint: no llamar funciones impuras en render (`Date`, etc.) ni hacer `setState` síncrono dentro de un `useEffect`.
 - Si se añade un mod o una ruta, actualizar `public/sitemap.xml`.
 - `public/data/stats.json` y `status.json` los escribe el servidor: no editarlos a mano ni reformatearlos (están en `.prettierignore`).

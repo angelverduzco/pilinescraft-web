@@ -12,7 +12,7 @@ La web está en **inglés y español**: se abre en inglés y el selector **EN | 
 | --------------- | ---------------------------- | ---------------------------------------------------------------------------------------------- |
 | **Home**        | `/`                          | Presentación del servidor, estado en línea, cuenta atrás a Navidad, cifras, podio y adelantos. |
 | **How to join** | `/how-to-join`               | Pasos para pedir la whitelist, instalar el modpack con Prism Launcher y conectarse.            |
-| **Mods**        | `/mods`, `/mods/:id`         | Tarjetas con buscador y enlaces; cada mod tiene su página con crafteos, mobs y estructuras.    |
+| **Mods**        | `/mods`                      | Tarjetas con buscador, descripción, características y enlaces externos de cada mod.            |
 | **Players**     | `/players`, `/players/:name` | Miembros con su skin y, al abrir uno, sus estadísticas completas.                              |
 | **Leaderboard** | `/leaderboard`               | Rankings de tiempo jugado, mobs, bloques, distancia, diamantes y muertes.                      |
 | **Status**      | `/status`                    | Si el servidor está en línea, versión, jugadores conectados y su skin.                         |
@@ -72,7 +72,6 @@ public/
 | Cambiar los pasos o reglas      | `public/data/site.json` (`steps`, `rules`, `modpackUrl`, `prismUrl`); los textos llevan `en` y `es`                           |
 | Añadir o editar un mod          | `public/data/mods.json` (texto en `en` y `es`)                                                                                |
 | Poner enlaces a un mod          | `"links": [{ "label": "Modrinth", "url": "https://…" }]` en su entrada de `mods.json`                                         |
-| Dar detalle a un mod            | `"detail": true` en su entrada y un archivo `public/data/mods/<id>.json` (ver `waystones`)                                    |
 | Añadir fotos a la galería       | Copiar la imagen a `public/img/gallery/` y añadir una entrada en `public/data/gallery.json`                                   |
 | Cambiar el fondo del hero       | Se rota solo entre las fotos de `gallery.json`; `public/img/hero/hero.jpeg` es el respaldo y la imagen al compartir el enlace |
 | Estado del servidor             | `public/data/status.json`, que escribe el servidor (formato en `CLAUDE.md`)                                                   |

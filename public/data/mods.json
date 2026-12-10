@@ -760,6 +760,158 @@
           "url": "https://modrinth.com/mod/universal-enchants"
         }
       ]
+    },
+    {
+      "id": "simply-swords",
+      "name": "Simply Swords",
+      "category": "adventure",
+      "icon": "⚔️",
+      "summary": {
+        "en": "Adds spears, glaives, chakrams, katanas, greathammers, greataxes, rapiers, and many more melee weapons.",
+        "es": "Añade lanzas, gujas, chakrams, katanas, grandes martillos, grandes hachas, estoques y muchas más armas cuerpo a cuerpo."
+      },
+      "highlights": {
+        "en": [
+          "Spears, glaives, chakrams, katanas, rapiers, and heavy weapons",
+          "Expands combat variety and weapon progression",
+          "Available for Fabric, Forge, and NeoForge across recent Minecraft versions"
+        ],
+        "es": [
+          "Lanzas, gujas, chakrams, katanas, estoques y armas pesadas",
+          "Amplía la variedad en combate y la progresión de armas",
+          "Disponible para Fabric, Forge y NeoForge según versión de Minecraft"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/simply-swords"
+        },
+        {
+          "label": "Wiki",
+          "url": "https://www.minecraft-guides.com/mod/simply-swords/"
+        }
+      ]
+    },
+    {
+      "id": "better-combat",
+      "name": "Better Combat",
+      "category": "adventure",
+      "icon": "🗡️",
+      "summary": {
+        "en": "Replaces default melee swinging with fluid attack animations, combos, dual wielding, and more accurate hit detection inspired by Minecraft Dungeons.",
+        "es": "Reemplaza el golpe cuerpo a cuerpo base por animaciones fluidas, combos, doble empuñadura y detección de impacto más precisa inspirada en Minecraft Dungeons."
+      },
+      "highlights": {
+        "en": [
+          "One-handed, two-handed, and dual-wield attack animations and combos",
+          "More natural melee hit detection with upswing timing",
+          "Data-driven compatibility presets for custom and modded weapons"
+        ],
+        "es": [
+          "Animaciones de ataque y combos a una mano, dos manos y doble empuñadura",
+          "Detección de golpe más natural con fase de impulso previa",
+          "Soporte configurable vía datos para armas de otros mods"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/better-combat"
+        }
+      ]
+    },
+    {
+      "id": "patchouli",
+      "name": "Patchouli",
+      "category": "utility",
+      "icon": "📕",
+      "summary": {
+        "en": "Data-driven in-game documentation and guidebook mod supporting crafting pages, rich text, advancements, and multiblock previews.",
+        "es": "Mod de documentación y libros guía en el juego basado en datos, con páginas de crafteo, formato enriquecido, avances y previsualización de multibloques."
+      },
+      "highlights": {
+        "en": [
+          "Data-driven guidebooks without requiring custom code",
+          "Built-in crafting pages, categories, bookmarks, and multiblock visualization",
+          "Widely used by mods and modpacks for in-game manuals"
+        ],
+        "es": [
+          "Libros guía creados mediante datos sin necesidad de programar",
+          "Páginas de crafteo, categorías, marcadores y visualización de multibloques",
+          "Muy usado en mods y modpacks para manuales dentro del juego"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/patchouli"
+        }
+      ]
+    },
+    {
+      "id": "nirvana-mod",
+      "name": "Nirvana Mod",
+      "category": "utility",
+      "icon": "🌿",
+      "summary": {
+        "en": "Adds hemp and herbal-themed content in a vanilla-friendly way, including hemp farming, cloth, leads, burlap, herbal salves, pipes, and rolled herbs. Smoking too much may attract special creepers.",
+        "es": "Añade contenido de cáñamo y hierbas de forma acorde a Minecraft vanilla: cultivos, tela, riendas, arpillera, ungüentos herbales, pipas y hierbas enrolladas. Fumar demasiado puede atraer creepers especiales."
+      },
+      "highlights": {
+        "en": [
+          "Find hemp in sparse jungles or obtain it from wandering traders",
+          "Craft hemp into leads, cloth, and burlap, plus herbal items",
+          "Beware of Reefer creepers if you smoke too much"
+        ],
+        "es": [
+          "Encuentra cáñamo en junglas dispersas o comercia con vendedores ambulantes",
+          "Fabrica riendas, tela y arpillera, además de objetos herbales",
+          "Cuidado con los creepers Reefer si fumas demasiado"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/mod/nirvana-mod"
+        },
+        {
+          "label": "Blocks Items",
+          "url": "https://blocksitems.com/mods/nirvana"
+        }
+      ]
+    },
+    {
+      "id": "dreamdisplays",
+      "name": "Dream Displays",
+      "category": "utility",
+      "icon": "📺",
+      "summary": {
+        "en": "Lets players create customizable in-game displays to watch synchronized YouTube, Twitch, Kick, and direct video links together in multiplayer.",
+        "es": "Permite crear pantallas personalizables dentro del juego para ver videos y transmisiones de YouTube, Twitch, Kick y enlaces directos de forma sincronizada en multijugador."
+      },
+      "highlights": {
+        "en": [
+          "Supports YouTube (ad-free up to 4K), Twitch, Kick, and direct video links",
+          "Local, synchronized, and broadcast playback modes with 3D audio",
+          "Customizable screen sizes, Picture-in-Picture, and persistent displays"
+        ],
+        "es": [
+          "Soporta YouTube (sin anuncios hasta 4K), Twitch, Kick y enlaces directos de video",
+          "Modos de reproducción local, sincronizada y broadcast con audio 3D",
+          "Pantallas personalizables, modo Picture-in-Picture y persistencia tras reinicios"
+        ]
+      },
+      "links": [
+        {
+          "label": "Modrinth",
+          "url": "https://modrinth.com/plugin/dreamdisplays"
+        },
+        {
+          "label": "Wiki",
+          "url": "https://github.com/arnodoelinger/dreamdisplays/wiki"
+        }
+      ]
     }
   ]
 }
