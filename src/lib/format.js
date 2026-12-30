@@ -6,7 +6,6 @@ export function createFormatters(intl) {
   const numberFormat = new Intl.NumberFormat(intl)
   const dateTimeFormat = new Intl.DateTimeFormat(intl, { dateStyle: 'medium', timeStyle: 'short' })
   const longDateFormat = new Intl.DateTimeFormat(intl, { dateStyle: 'long' })
-  const relativeFormat = new Intl.RelativeTimeFormat(intl, { numeric: 'auto' })
 
   /** 21368 → "21,368" */
   const number = (n) => numberFormat.format(Math.round(n))
@@ -22,20 +21,10 @@ export function createFormatters(intl) {
   /** 12.34 → "12.3 km" · 344.2 → "344 km" */
   const km = (value) => `${value < 10 ? value.toFixed(1) : number(value)} km`
 
-  /** Tiempo relativo a `now` ("5 minutes ago", "hace 2 horas"). Granularidad mínima: 1 minuto. */
-  const relative = (date, now) => {
-    const minutes = Math.round((date.getTime() - now) / 60_000)
-    const abs = Math.abs(minutes)
-    if (abs < 60) return relativeFormat.format(minutes, 'minute')
-    if (abs < 60 * 24) return relativeFormat.format(Math.round(minutes / 60), 'hour')
-    return relativeFormat.format(Math.round(minutes / (60 * 24)), 'day')
-  }
-
   return {
     number,
     playtime,
     km,
-    relative,
     dateTime: (date) => dateTimeFormat.format(date),
     longDate: (date) => longDateFormat.format(date),
   }

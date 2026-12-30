@@ -25,8 +25,7 @@ function loadJson(url, maxAge) {
 /**
  * Carga un JSON local (`/data/...`). Devuelve `{ data, error, loading }`.
  * - Con `url` nula no pide nada (útil para cargas condicionales).
- * - `maxAge` (ms): tiempo que se reutiliza la copia en memoria. Por defecto, toda la sesión;
- *   para datos que cambian seguido (stats.json) conviene un valor corto.
+ * - `maxAge` (ms): tiempo que se reutiliza la copia en memoria. Por defecto, toda la sesión.
  */
 export function useJson(url, { maxAge = Infinity } = {}) {
   const [state, setState] = useState({ url, data: null, error: null })

@@ -20,24 +20,26 @@ export const router = createBrowserRouter([
         ErrorBoundary: RouteError,
         children: [
           { index: true, lazy: page(() => import('./pages/Home.jsx')) },
-          { path: 'how-to-join', lazy: page(() => import('./pages/ComoEntrar.jsx')) },
           { path: 'mods', lazy: page(() => import('./pages/Mods.jsx')) },
           { path: 'players', lazy: page(() => import('./pages/Jugadores.jsx')) },
           { path: 'players/:name', lazy: page(() => import('./pages/JugadorDetail.jsx')) },
           { path: 'leaderboard', lazy: page(() => import('./pages/Tops.jsx')) },
-          { path: 'status', lazy: page(() => import('./pages/Estado.jsx')) },
           { path: 'gallery', lazy: page(() => import('./pages/Galeria.jsx')) },
           { path: 'rules', lazy: page(() => import('./pages/Reglas.jsx')) },
           { path: 'tips', lazy: page(() => import('./pages/Tips.jsx')) },
 
           // Rutas antiguas en español: se mantienen para no romper enlaces ya compartidos
-          redirect('como-entrar', ROUTES.join),
           redirect('jugadores', ROUTES.players),
           { path: 'jugadores/:name', element: <LegacyPlayerRedirect /> },
           redirect('tops', ROUTES.leaderboard),
-          redirect('estado', ROUTES.status),
           redirect('galeria', ROUTES.gallery),
           redirect('reglas', ROUTES.rules),
+
+          // Secciones retiradas al cerrar el servidor
+          redirect('how-to-join', ROUTES.home),
+          redirect('como-entrar', ROUTES.home),
+          redirect('status', ROUTES.home),
+          redirect('estado', ROUTES.home),
 
           { path: '*', lazy: page(() => import('./pages/NotFound.jsx')) },
         ],

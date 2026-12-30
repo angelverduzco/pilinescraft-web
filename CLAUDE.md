@@ -1,6 +1,8 @@
 # PilinesCraft Web
 
-Sitio del servidor de Minecraft navideño **PilinesCraft** (dominio: `pilinescraft.hanzeelabs.com`). SPA sin backend, en inglés por defecto con selector EN | ES.
+Sitio del servidor de Minecraft navideño **PilinesCraft** (dominio: `pilines-craft.hanzeelabs.com`). SPA sin backend, en inglés por defecto con selector EN | ES.
+
+**El servidor está cerrado (diciembre de 2026):** el sitio es un recuerdo de la temporada, con estadísticas finales.
 
 ## Comandos
 
@@ -17,13 +19,12 @@ No hay tests automatizados. Verificar con `lint`, `format:check`, `build`, `name
 - Las rutas se toman de `ROUTES` en `src/config.js` (`playerPath()`); no escribirlas a mano. Las rutas están en inglés; las antiguas en español redirigen.
 - Lint: no llamar funciones impuras en render (`Date`, etc.) ni hacer `setState` síncrono dentro de un `useEffect`.
 - Si se añade un mod o una ruta, actualizar `public/sitemap.xml`.
-- `public/data/stats.json` y `status.json` los escribe el servidor: no editarlos a mano ni reformatearlos (están en `.prettierignore`).
+- `public/data/stats.json` contiene las estadísticas finales del servidor: no editarlo a mano ni reformatearlo (está en `.prettierignore`).
 
 ## Comportamientos que no se deducen del código
 
-- **La web no conoce la IP del servidor.** No debe aparecer en el código, en la interfaz ni en ninguna petición. El estado llega solo por `status.json`.
-- **Estado:** se relee cada 5 min; el script sube el archivo cada 15 min (`PUBLISH_EVERY_MS` en `src/config.js`; si cambia el script, cambiar esa constante). Con `updatedAt` de más de 30 min, o si falla la lectura, la pastilla muestra «Status unknown», `OnlineNow` se oculta y `/status` avisa en amarillo.
-- **Stats:** `useStats` reutiliza la copia en memoria 5 min (`STATS.maxAgeMs`). `useJson` usa `cache: 'no-cache'`.
+- **La web no conoce la IP del servidor.** No debe aparecer en el código, en la interfaz ni en ninguna petición.
+- **Stats:** son finales; no mostrar fechas de actualización ni estado en vivo. `FinalStatsBadge` lo indica en las páginas con estadísticas.
 - **Skins:** `render.crafty.gg` devuelve 403 a clientes sin User-Agent de navegador (por ejemplo `curl`); el orden de respaldo está en `src/lib/skins.js`.
 - **Rankings:** quien tiene 0 en una métrica no entra en el ranking.
 - **Tooltip:** se oculta con `display: none`, no con `invisible`. Con `invisible` ocupaba espacio y desbordaba en móvil.

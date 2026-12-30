@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pilinescraft.hanzeelabs.com/sitemap.xml
+Sitemap: https://pilines-craft.hanzeelabs.com/sitemap.xml

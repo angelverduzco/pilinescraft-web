@@ -4,7 +4,7 @@ import Card from '../components/ui/Card.jsx'
 import ErrorState from '../components/ui/ErrorState.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
-import UpdatedBadge from '../components/ui/UpdatedBadge.jsx'
+import FinalStatsBadge from '../components/ui/FinalStatsBadge.jsx'
 import { playerPath } from '../config.js'
 import { useI18n } from '../hooks/useI18n.js'
 import { useStats } from '../hooks/useStats.js'
@@ -54,7 +54,7 @@ function Board({ board, players }) {
 
 export default function Tops() {
   const { t } = useI18n()
-  const { players, updatedAt, error, loading } = useStats()
+  const { players, error, loading } = useStats()
 
   return (
     <>
@@ -66,7 +66,7 @@ export default function Tops() {
 
         {!loading && !error && (
           <>
-            <UpdatedBadge updatedAt={updatedAt} className="-mt-2 mb-8" />
+            <FinalStatsBadge className="-mt-2 mb-8" />
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {LEADERBOARDS.map((board) => (

@@ -6,7 +6,7 @@ import Loader from '../components/ui/Loader.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import SearchInput from '../components/ui/SearchInput.jsx'
 import Tooltip from '../components/ui/Tooltip.jsx'
-import UpdatedBadge from '../components/ui/UpdatedBadge.jsx'
+import FinalStatsBadge from '../components/ui/FinalStatsBadge.jsx'
 import { playerPath } from '../config.js'
 import { useI18n } from '../hooks/useI18n.js'
 import { useStats } from '../hooks/useStats.js'
@@ -14,7 +14,7 @@ import { normalizeText } from '../lib/format.js'
 
 export default function Jugadores() {
   const { t, tp, fmt } = useI18n()
-  const { players, updatedAt, error, loading } = useStats()
+  const { players, error, loading } = useStats()
   const [query, setQuery] = useState('')
 
   const q = normalizeText(query.trim())
@@ -30,7 +30,7 @@ export default function Jugadores() {
 
         {!loading && !error && (
           <>
-            <UpdatedBadge updatedAt={updatedAt} className="-mt-2 mb-6" />
+            <FinalStatsBadge className="-mt-2 mb-6" />
 
             <SearchInput
               value={query}

@@ -5,7 +5,7 @@ import Card from '../components/ui/Card.jsx'
 import ErrorState from '../components/ui/ErrorState.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import ProgressBar from '../components/ui/ProgressBar.jsx'
-import UpdatedBadge from '../components/ui/UpdatedBadge.jsx'
+import FinalStatsBadge from '../components/ui/FinalStatsBadge.jsx'
 import { ROUTES, SITE_NAME } from '../config.js'
 import { useI18n } from '../hooks/useI18n.js'
 import { useStats } from '../hooks/useStats.js'
@@ -64,7 +64,7 @@ function TopList({ title, emoji, counts, label }) {
 export default function JugadorDetail() {
   const { t, locale, fmt } = useI18n()
   const { name } = useParams()
-  const { players, updatedAt, error, loading } = useStats()
+  const { players, error, loading } = useStats()
 
   const back = (
     <Link
@@ -109,7 +109,7 @@ export default function JugadorDetail() {
       <title>{`${player.name} · ${SITE_NAME}`}</title>
       {back}
 
-      <UpdatedBadge updatedAt={updatedAt} className="mt-5" />
+      <FinalStatsBadge className="mt-5" />
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[16rem_1fr]">
         <Card className="flex flex-col items-center justify-center py-6">
